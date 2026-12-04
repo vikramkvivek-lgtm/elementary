@@ -1,8 +1,8 @@
 # elementary
 Repo for all work as an elementary schooler
 
-## Red Mesa (FPS)
+## Deepwell (FPS)
 
-A browser first-person shooter in `fps/index.html` (Three.js, no build step). Open the file in a browser, click Play, and hold the arena against waves of drones.
+A dark sci-fi horror shooter that runs in the browser: `fps/index.html` (Three.js, no build step). Explore a failing deep-sea mining station by flashlight, survive what the crew became, find the red keycard and reach the lift.
 
-Controls: WASD move · mouse aim · click fire · R reload · Space jump · Shift sprint · Esc pause.
+Controls: WASD move · mouse aim · click fire · 1/2/Q switch weapon · R reload · F flashlight · Shift sprint · Esc pause.
