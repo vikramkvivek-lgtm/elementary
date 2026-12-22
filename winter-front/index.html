@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Winter front</title>
-<meta name="claude:search" content="A toy-soldier battle game set in a snowy World War 2 winter. The player picks one of eight countries, each with its own uniform and hat, then taps cards to send troops, tanks and bunkers across two bridges against another country run by the computer, while bombers, fighters and supply planes suddenly fly over. Every ten wins earns a pack with new cards and upgrades for a deck. A real-time tower battle and card strategy game similar to Clash Royale.">
+<meta name="claude:search" content="A toy-soldier battle game set in a snowy World War 2 winter. The player picks one of eight countries, each with its own uniform, hat and special power, then taps cards to send troops, tanks and bunkers across two bridges against another country run by the computer, while bombers, fighters and supply planes suddenly fly over. Every ten wins earns a pack with new cards and upgrades for a deck. A real-time tower battle and card strategy game similar to Clash Royale.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@500;700&display=swap">
 <style>
@@ -46,11 +46,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #box li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:15px;line-height:1.3}
 #box li canvas{width:52px;height:50px;background:var(--snow);border-radius:6px}
 #box h2{font-size:18px;text-align:left;margin:8px 0 5px}
+#box .pow{margin:6px 0 0;text-align:left;font-size:14px;line-height:1.3}#msg:empty{display:none}
 .nat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .nat button{background:var(--snow);color:#1e2819;padding:3px 2px 4px;font-size:14px;line-height:1.1;display:grid;justify-items:center;position:relative}
 .nat canvas{width:56px;height:52px}.nat .fl{position:absolute;top:5px;left:5px;width:21px;height:14px;border-radius:2px;outline:1px solid #0004}
 .nat button[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:-1px}.nat[data-s="1"] button[aria-pressed=true]{outline-color:var(--red)}
-#diff{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+#diff{margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
 #diff button{background:var(--g)}#diff button[aria-pressed=true]{background:var(--snow);color:#1e2819}
 .view{margin:auto;width:100%;max-width:460px;text-align:center}.view h1{font-size:clamp(34px,10vw,48px)}.view h2{font-size:18px;text-align:left;margin:12px 0 6px}.view p{margin:6px 0;min-height:44px}
 #prog{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--g);border-radius:8px;padding:8px 8px 8px 12px;text-align:left;font-size:14px;line-height:1.2}
@@ -92,15 +93,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </div>
 <div id="over"><div id="box">
  <h1 id="ttl">Winter front</h1>
- <p id="msg">Knock down more enemy towers in 3 minutes, or destroy their headquarters to win right away.</p>
+ <p id="msg"></p>
  <div id="setup">
   <div id="prog"><div><b id="pt"></b><div id="pips"></div></div><button id="openp">Open pack</button><button id="mydeck">My cards</button></div>
-  <h2 id="l0">Your country</h2><div class="nat" data-s="0" role="group" aria-labelledby="l0"></div>
-  <h2 id="l1">Fight against</h2><div class="nat" data-s="1" role="group" aria-labelledby="l1"></div>
-  <div id="diff" role="group" aria-label="Computer skill"><button data-d="0">Easy</button><button data-d="1">Medium</button><button data-d="2">Hard</button></div>
+  <h2 id="l0">Your country</h2><div class="nat" data-s="0" role="group" aria-labelledby="l0"></div><p class="pow" id="w0"></p>
+  <h2 id="l1">Fight against</h2><div class="nat" data-s="1" role="group" aria-labelledby="l1"></div><p class="pow" id="w1"></p>
+  <div id="diff" role="group" aria-label="Computer skill"><button data-d="0">Easy</button><button data-d="1">Medium</button><button data-d="2">Hard</button><button data-d="3">General</button></div>
  </div>
  <button id="go">Start battle</button>
  <ul id="how">
+  <li><canvas data-k="tank"></canvas><span>Knock down more enemy towers in 3 minutes, or destroy their headquarters to win right away.</span></li>
   <li><canvas data-k="rifle"></canvas><span>Tap a card, then tap your side of the snow. Blue bases are yours and red bases are the enemy.</span></li>
   <li><canvas data-k="bunker"></canvas><span>You get a free bunker every 10 seconds. It stays until someone blows it up.</span></li>
   <li><canvas data-k="plane"></canvas><span>Aircraft can show up at any moment. When the siren sounds, watch the marked lane.</span></li>
@@ -146,10 +148,15 @@ const PLANES={
  fighter:{hp:190,speed:125,r:14},
  supply:{hp:9999,speed:100,r:18}
 };
-/* Easy, Medium, Hard. en = how fast the computer gets energy (1 = same as you). dmg = how hard it hits (1 = same as you).
+/* Easy, Medium, Hard, General. en = how fast the computer gets energy (1 = same as you). dmg = how hard it hits (1 = same as you).
    bunk = extra seconds it waits before each bunker. Bigger numbers make the game harder. */
-const SKILL=[{en:.45,dmg:.6,think:3.2,bunk:12},{en:.75,dmg:.75,think:1.7,bunk:6},{en:.9,dmg:.7,think:.8,bunk:3}];
+const SKILL=[{en:.45,dmg:.6,think:3.2,bunk:12},{en:.75,dmg:.75,think:1.7,bunk:6},{en:.9,dmg:.7,think:.8,bunk:3},{en:1.15,dmg:1,think:.8,bunk:.5}];
 const FAIR={en:1,dmg:1,think:1.7,bunk:3};
+/* After you open this many packs, the computer starts using new cards too: one for each pack, up to the maximum. */
+const FOE_NEW_AFTER=2, FOE_NEW_MAX=6;
+/* POWERS: every country has one. 1.1 means 10% more. */
+const POWER={usa:1.6,uk:1.27,ussr:1.3,france:.6,poland:1.8,germany:1.25,italy:1.15,japan:1.13};
+const POWER_TEXT={usa:'Big supplies: start every battle with 8 energy instead of 5.',uk:'Strong defenses: bunkers and towers are 27% tougher and hit 27% harder.',ussr:'Thick armor: tanks have 30% more health.',france:'Quick builders: a new bunker every 6 seconds.',poland:'Ace pilots: planes are 80% tougher and hit 80% harder.',germany:'Long guns: tanks shoot 25% farther.',italy:'Quick hands: soldiers shoot 15% faster.',japan:'Tough training: soldiers have 13% more health.'};
 /* COUNTRIES: m = jacket, p = trousers, v = vehicles, hc = hat colour, hat = hat shape */
 const NATIONS={
  usa:{name:'USA',m:'#6c7a3a',p:'#c2b184',v:'#5f7038',hc:'#55612c',hat:'m1'},
@@ -174,7 +181,7 @@ const Q=s=>over||NATIONS[nat[s]],V=s=>s<0?{m:'#8fa3ad',d:'#56676f',l:'#d3dfe4'}:
 try{const n=JSON.parse(localStorage.getItem('wf-nations'));if(NATIONS[n[0]]&&NATIONS[n[1]]&&n[0]!==n[1])nat=n}catch{}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S,fx=[],sel=null,skill=1,sound=true,ptr=null;
-try{skill=+(localStorage.getItem('wf-skill')??1)}catch{}
+try{skill=+(localStorage.getItem('wf-skill')??1);if(!SKILL[skill])skill=1}catch{}
 
 /* ---------- wins, packs and your deck ---------- */
 let P=clean({});
@@ -205,13 +212,17 @@ function openPack(){if(!packs())return[];const got=[],add=shuf(EXTRA.filter(k=>!
 function fresh(mode){
  S={mode,t:0,left:GAME_TIME,ot:false,id:1,e:[],shots:[],strikes:[],crates:[],lost:[0,0],pause:false,
   up:mode==='play'?{...P.stars}:{},
-  p:[0,1].map(s=>{const d=shuf(mode==='play'&&!s?P.deck:BASE);return{en:5,hand:d.slice(0,4),next:d.slice(4),bunk:4,think:2}}),
+  p:[0,1].map(s=>{const d=shuf(mode!=='play'?BASE:s?foeDeck():P.deck);return{en:5*pw(s,'usa'),hand:d.slice(0,4),next:d.slice(4),bunk:4,think:2}}),
   air:{next:rnd(12,18),bag:[],inc:null}};
  for(const s of[0,1]){const y=v=>s?H-v:v;
   add('tower',s,BR[0],y(434));add('tower',s,BR[1],y(434));add('hq',s,W/2,y(482))}
  fx=[];sel=null}
+const pw=(s,k)=>s>=0&&nat[s]===k?POWER[k]:1,isTank=k=>k==='tank'||k==='heavy',isFoot=k=>CARDS[k]&&!CARDS[k].spell&&!CARDS[k].armor&&!CARDS[k].build;
+const tough=(s,k)=>PLANES[k]?pw(s,'poland'):BUILD[k]?pw(s,'uk'):isTank(k)?pw(s,'ussr'):isFoot(k)?pw(s,'japan'):1;
+const reach=e=>DEF[e.k].range*(isTank(e.k)?pw(e.s,'germany'):1);
+function foeDeck(){const n=P.opened<FOE_NEW_AFTER?0:Math.min(FOE_NEW_MAX,P.opened);return[...shuf(BASE).slice(n),...shuf(EXTRA).slice(0,n)]}
 const boost=(s,k)=>1+STAR_POWER*(s===0&&S.up?S.up[k]||0:0);
-function add(k,s,x,y){const d=DEF[k],up=boost(s,k),e={id:S.id++,k,s,x,y,up,hp:d.hp*up,max:d.hp*up,cd:rnd(.2,.6),a:s?Math.PI/2:-Math.PI/2,
+function add(k,s,x,y){const d=DEF[k],up=boost(s,k),e={id:S.id++,k,s,x,y,up:up*(PLANES[k]?pw(s,'poland'):1),hp:d.hp*up*tough(s,k),max:d.hp*up*tough(s,k),cd:rnd(.2,.6),a:s?Math.PI/2:-Math.PI/2,
  type:PLANES[k]?'air':BUILD[k]||d.build?'build':'troop',lane:x<W/2?0:1,tg:0,look:0,born:S.t,flash:0};S.e.push(e);return e}
 const get=id=>S.e.find(e=>e.id===id&&e.hp>0);
 const half=(s,y)=>s?y<R-26:y>R+26;
@@ -224,10 +235,10 @@ function canPlace(k,s,x,y){
  return k!=='bunker'||(x>18&&x<W-18)}
 function play(s,k,x,y){
  const p=S.p[s];if(!canPlace(k,s,x,y))return false;
- if(k==='bunker'){if(p.bunk>0)return false;p.bunk=BUNKER_EVERY;add('bunker',s,x,y);puff(x,y,10,'#fff');beep('drop');return true}
+ if(k==='bunker'){if(p.bunk>0)return false;p.bunk=BUNKER_EVERY*pw(s,'france');add('bunker',s,x,y);puff(x,y,10,'#fff');beep('drop');return true}
  const c=CARDS[k],i=p.hand.indexOf(k);if(i<0||p.en<c.cost)return false;
  p.en-=c.cost;p.next.push(k);p.hand[i]=p.next.shift();
- if(k==='airraid'){const e=add('bomber',s,x<W/2?BR[0]:BR[1],s?-40:H+40);e.up=boost(s,k);beep('plane')}
+ if(k==='airraid'){const e=add('bomber',s,x<W/2?BR[0]:BR[1],s?-40:H+40);e.up*=boost(s,k);beep('plane')}
  else if(c.spell)for(let n=0;n<c.shells;n++){const a=rnd(0,7),r=c.radius*.75*Math.sqrt(Math.random());
    S.strikes.push({s,x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,t:1+n*.16,up:boost(s,k),cx:x,cy:y,r:c.radius,first:!n})}
  else for(let n=0;n<c.n;n++)add(k,s,Math.min(W-8,Math.max(8,x+(n-(c.n-1)/2)*15)),y+(n%2)*(s?-9:9));
@@ -244,21 +255,21 @@ function hit(e,d){if(!e||e.hp<=0)return;e.hp-=d;e.flash=.1;
 function blast(s,x,y,r,d,bm=1){d*=power(s);boom(x,y,r);for(const e of S.e)if(e.s!==s&&e.type!=='air'&&e.hp>0&&Math.hypot(e.x-x,e.y-y)<r+DEF[e.k].r*.6)hit(e,d*(e.type==='build'?bm:1))}
 function shoot(e,t){const d=DEF[e.k];e.a=Math.atan2(t.y-e.y,t.x-e.x);
  const armored=t.type==='build'||DEF[t.k].armor;
- const dmg=d.dmg*(e.up||1)*(d.vsArmor&&armored?d.vsArmor:1)*(t.type==='air'?d.air:1);
+ const dmg=d.dmg*(e.up||1)*(BUILD[e.k]?pw(e.s,'uk'):1)*(d.vsArmor&&armored?d.vsArmor:1)*(t.type==='air'?d.air:1);
  S.shots.push({x:e.x+Math.cos(e.a)*d.r,y:e.y-(e.type==='build'?10:5)+Math.sin(e.a)*d.r,tx:t.x,ty:t.y-4,id:t.id,s:e.s,t:0,dur:dist(e,t)/(d.shell?190:520),dmg,splash:d.splash||0,shell:d.shell||0});
  beep(d.shell?'gun':'shot')}
 function walk(e,x,y,dt){const d=DEF[e.k];
  if((e.y<R)!==(y<R)){const b=Math.abs(e.x-BR[0])+Math.abs(x-BR[0])*.3<Math.abs(e.x-BR[1])+Math.abs(x-BR[1])*.3?BR[0]:BR[1],up=e.y>R;
   if(Math.abs(e.x-b)>13){x=b;y=R+(up?26:-26)}else{x=b;y=R+(up?-30:30)}}
- const a=Math.atan2(y-e.y,x-e.x);e.x+=Math.cos(a)*d.speed*dt;e.y+=Math.sin(a)*d.speed*dt;
+ const a=Math.atan2(y-e.y,x-e.x);const v=d.speed*dt;e.x+=Math.cos(a)*v;e.y+=Math.sin(a)*v;
  let da=a-e.a;da=Math.atan2(Math.sin(da),Math.cos(da));e.a+=da*Math.min(1,dt*7);e.mv=S.t}
 function objective(e){return S.e.find(b=>b.k==='tower'&&b.s!==e.s&&b.lane===e.lane&&b.hp>0)||S.e.find(b=>b.k==='hq'&&b.s!==e.s)}
-function findTarget(e){const d=DEF[e.k];let best=null,bd=1e9;
+function findTarget(e){const d=DEF[e.k],far=reach(e);let best=null,bd=1e9;
  for(const o of S.e){if(o.s===e.s||o.s<0||o.hp<=0)continue;
   const q=dist(e,o)-DEF[o.k].r;
-  if(o.type==='air'){if(!d.air||q>d.range||o.k==='supply')continue;if(q-(e.k==='flak'?200:0)<bd){bd=q-(e.k==='flak'?200:0);best=o}continue}
+  if(o.type==='air'){if(!d.air||q>far||o.k==='supply')continue;if(q-(e.k==='flak'?200:0)<bd){bd=q-(e.k==='flak'?200:0);best=o}continue}
   if(d.raid&&o.type!=='build')continue;
-  if(q>d.range&&(e.type==='build'||q>95||(e.y<R)!==(o.y<R)))continue;
+  if(q>far&&(e.type==='build'||q>95||(e.y<R)!==(o.y<R)))continue;
   if(q<bd){bd=q;best=o}}
  return best}
 function troop(e,dt){const d=DEF[e.k];
@@ -272,14 +283,14 @@ function troop(e,dt){const d=DEF[e.k];
  let t=get(e.tg);
  if(e.look<=0||!t){t=findTarget(e);e.tg=t?t.id:0;e.look=.3}
  t=t||objective(e);if(!t)return;
- if(dist(e,t)-DEF[t.k].r<=d.range){if(e.cd<=0){shoot(e,t);e.cd=d.rate}}
+ if(dist(e,t)-DEF[t.k].r<=reach(e)){if(e.cd<=0){shoot(e,t);e.cd=d.rate/(isFoot(e.k)?pw(e.s,'italy'):1)}}
  else walk(e,t.x,t.y,dt)}
 function plane(e,dt){const d=DEF[e.k];
  e.x+=Math.cos(e.a)*d.speed*dt;e.y+=Math.sin(e.a)*d.speed*dt;
  if(e.k==='supply'){if(!e.done&&Math.abs(e.x-e.drop)<4){e.done=1;S.crates.push({x:e.drop,y:R,t:0})}}
  else if(e.k==='bomber'){if(e.cd<=0&&(e.s?e.y>R+30:e.y<R-30)){e.cd=.36;S.strikes.push({s:e.s,x:e.x+rnd(-14,14),y:e.y,t:.45,bomb:1,up:e.up||1})}}
  else{let t=null,bd=95;for(const o of S.e)if(o.s!==e.s&&o.type==='troop'&&o.hp>0&&dist(e,o)<bd){bd=dist(e,o);t=o}
-  if(t&&e.cd<=0){e.cd=.1;const a=e.a;S.shots.push({x:e.x,y:e.y,tx:t.x+rnd(-5,5),ty:t.y,id:t.id,s:e.s,t:0,dur:.12,dmg:15,splash:0,shell:0});e.a=a;beep('shot')}}
+  if(t&&e.cd<=0){e.cd=.1;const a=e.a;S.shots.push({x:e.x,y:e.y,tx:t.x+rnd(-5,5),ty:t.y,id:t.id,s:e.s,t:0,dur:.12,dmg:15*(e.up||1),splash:0,shell:0});e.a=a;beep('shot')}}
  if(e.x<-60||e.x>W+60||e.y<-60||e.y>H+60){e.hp=0}}
 function airforce(dt){const A=S.air;
  if(A.inc){A.inc.t-=dt;if(A.inc.t>0)return;const i=A.inc;A.inc=null;
@@ -300,17 +311,18 @@ function think(s,lv,dt){const p=S.p[s];p.think-=dt;if(p.think>0)return;p.think=l
  const ok=p.hand.filter(k=>CARDS[k].cost<=p.en);let best=null,bv=0;
  const spot=S.e.filter(e=>e.s===1-s&&e.type!=='air').map(e=>({e,n:S.e.filter(o=>o.s===1-s&&o.type!=='air'&&dist(o,e)<48).reduce((a,o)=>a+(o.type==='troop'?1:.7),0)})).sort((a,b)=>b.n-a.n)[0];
  for(const k of ok){let v=0;
-  if(mine.length)v={rifle:arm?5:7,tank:6,bazooka:arm?10:3,mg:arm?5:9,flak:4,medic:0,jeep:2,barrage:0}[k];
-  else if(p.en>=7.5)v={rifle:5,tank:8,bazooka:6,mg:6,flak:3,medic:0,jeep:5,barrage:0}[k];
+  if(mine.length)v={rifle:arm?5:7,tank:6,bazooka:arm?10:3,mg:arm?5:9,flak:4,medic:0,jeep:2,barrage:0,ski:arm?5:7,sniper:arm?8:6,moto:arm?3:7,snowman:5,para:5,rockets:mine.length>2?9:5,airraid:0,heavy:6}[k];
+  else if(p.en>=7.5)v={rifle:5,tank:8,bazooka:6,mg:6,flak:3,medic:0,jeep:5,barrage:0,ski:5,sniper:5,moto:4,snowman:0,para:6,rockets:7,airraid:6,heavy:9}[k];
   if(k==='flak'&&sky)v=9;
   if(k==='barrage'&&spot&&spot.n>=3)v=8;
-  if(k==='medic'&&S.e.some(e=>e.s===s&&e.k==='tank'))v=5;
+  if(k==='medic'&&S.e.some(e=>e.s===s&&isTank(e.k)))v=5;
   if(v)v+=rnd(0,3);if(v>bv){bv=v;best=k}}
  if(!best)return;
  if(best==='barrage')return play(s,best,spot.e.x,spot.e.y);
  let lane=ln;if(best==='flak'&&A.inc)lane=A.inc.lane;
- const push=S.e.find(e=>e.s===s&&e.k==='tank');if(!mine.length&&push)lane=push.lane;
- for(let i=0;i<8;i++)if(play(s,best,BR[lane]+rnd(-28,28),Y(mine.length?rnd(350,410):best==='jeep'?rnd(302,320):rnd(330,470))))return}
+ if(best==='airraid')return play(s,best,BR[lane],R);
+ const push=S.e.find(e=>e.s===s&&isTank(e.k));if(!mine.length&&push)lane=push.lane;
+ for(let i=0;i<8;i++)if(play(s,best,BR[lane]+rnd(-28,28),Y(best==='snowman'?rnd(305,335):best==='para'&&!mine.length?rnd(180,235):mine.length?rnd(350,410):best==='jeep'?rnd(302,320):rnd(330,470))))return}
 
 function step(dt){S.t+=dt;S.left-=dt;
  const fast=S.left<60||S.ot?2:1;
@@ -339,7 +351,7 @@ function step(dt){S.t+=dt;S.left-=dt;
  if(S.left<=0&&S.mode!=='over'){
   if(S.lost[0]!==S.lost[1])finish(S.lost[0]<S.lost[1]?0:1);
   else if(!S.ot){S.ot=true;S.left=OVERTIME;say('Overtime! Next tower wins',true)}
-  else{const h=s=>S.e.filter(e=>e.s===s&&(e.k==='tower'||e.k==='hq')).reduce((a,e)=>a+e.hp,0);finish(h(0)>=h(1)?0:1)}}}
+  else{const h=s=>S.e.filter(e=>e.s===s&&(e.k==='tower'||e.k==='hq')).reduce((a,e)=>a+e.hp/e.max,0);finish(h(0)>=h(1)?0:1)}}}
 function finish(w){if(S.mode==='over')return;S.win=w;
  if(S.mode==='demo'){S.mode='over';S.demo=1;return}
  S.mode='over';sel=null;beep(w?'lose':'win');if(!w){P.wins++;save()}const g=S;setTimeout(()=>{if(S===g)showEnd()},1300)}
@@ -512,7 +524,7 @@ function ui(){const p=S.p[0],T=Math.max(0,Math.ceil(S.left));
  $('clock').textContent=(S.ot?'+':'')+(T/60|0)+':'+String(T%60).padStart(2,'0');
  $('s0').textContent=S.lost[1];$('s1').textContent=S.lost[0];$('fill').style.width=p.en*10+'%';$('en').textContent='Energy '+(p.en|0)+((S.left<60||S.ot)?' (double speed)':'');
  cards.forEach((c,i)=>{const k=keyOf(i);if(i<4){if(c.dataset.k!==k){c.dataset.k=k;icon(c.children[1],k);c.children[0].textContent=CARDS[k].cost;c.children[2].textContent=CARDS[k].name}c.classList.toggle('no',p.en<CARDS[k].cost)}
-  else{const w=Math.max(0,p.bunk);c.children[0].textContent=w?Math.ceil(w)+'s':'Ready';c.children[3].style.height=Math.min(100,w*100/BUNKER_EVERY)+'%'}
+  else{const w=Math.max(0,p.bunk);c.children[0].textContent=w?Math.ceil(w)+'s':'Ready';c.children[3].style.height=Math.min(100,w*100/BUNKER_EVERY/pw(0,'france'))+'%'}
   c.classList.toggle('sel',sel===k);c.setAttribute('aria-pressed',sel===k)})}
 const toMap=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*W,y:(e.clientY-b.top)/b.height*H}};
 const inside=p=>p.x>=0&&p.x<=W&&p.y>=0&&p.y<=H;
@@ -567,7 +579,7 @@ document.querySelectorAll('.nat').forEach(g=>{const s=+g.dataset.s;g.innerHTML=O
  g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=[...nat];n[s]=b.dataset.n;if(n[0]===n[1])n[1-s]=nat[s];setNat(n)}});
 function setNat(n){nat=n;try{localStorage.setItem('wf-nations',JSON.stringify(n))}catch{}
  document.querySelectorAll('.nat').forEach(g=>{for(const b of g.children)b.setAttribute('aria-pressed',b.dataset.n===nat[g.dataset.s])});
- flagIcon($('f0'),nat[0]);flagIcon($('f1'),nat[1]);$('foe').textContent=NATIONS[nat[1]].name;
+ flagIcon($('f0'),nat[0]);flagIcon($('f1'),nat[1]);for(const i of[0,1])$('w'+i).textContent=POWER_TEXT[nat[i]];$('foe').textContent=NATIONS[nat[1]].name;
  cards.forEach(c=>c.dataset.k='');icon(cards[4].children[1],'bunker');document.querySelectorAll('#how canvas').forEach(c=>icon(c,c.dataset.k))}
 setNat(nat);
 function size(){const f=$('field'),k=Math.min((f.clientWidth-16)/W,(f.clientHeight-8)/H),d=Math.min(3,devicePixelRatio||1);if(k<=0)return;
