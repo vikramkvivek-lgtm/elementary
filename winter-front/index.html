@@ -67,6 +67,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.grid .card,#got .card{height:104px;width:100%}
 .lock{background:var(--g)!important;color:var(--snow)!important;align-content:center!important;cursor:default}.lock em{font:400 34px "Saira Stencil One",Impact,sans-serif}
 .st{position:absolute;top:6px;right:5px;display:flex;gap:2px}.st i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.alt{width:100%;margin-top:14px;background:var(--g);border:2px solid var(--snow)}#resetv .big{background:var(--gl)}#resetv .alt{border-color:var(--red)}
 .big{width:100%;margin-top:14px;min-height:54px;font-size:20px;background:var(--red)}.big:disabled{background:var(--g);cursor:default}
 #crate{background:none;width:240px;height:210px;max-width:100%}#crate canvas{width:240px;height:210px;display:block}
 #crate{animation:wob 1.6s infinite}@keyframes wob{0%,70%,100%{transform:none}76%,88%{transform:rotate(-3deg)}82%,94%{transform:rotate(3deg)}}
@@ -109,6 +110,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div id="diff" role="group" aria-label="Computer skill"><button data-d="0">Easy</button><button data-d="1">Medium</button><button data-d="2">Hard</button><button data-d="3">General</button></div>
  </div>
  <button id="go">Start battle</button>
+ <button id="again" class="alt" hidden>Restart battle</button>
  <ul id="how">
   <li><canvas data-k="tank"></canvas><span>Knock down more enemy towers in 3 minutes, or destroy their headquarters to win right away.</span></li>
   <li><canvas data-k="rifle"></canvas><span>Tap a card, then tap your side of the snow. Blue bases are yours and red bases are the enemy.</span></li>
@@ -117,9 +119,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <li><canvas data-k="bunker"></canvas><span>You get a free bunker every 10 seconds. It stays until someone blows it up.</span></li>
   <li><canvas data-k="plane"></canvas><span>Aircraft can show up at any moment. When the siren sounds, watch the marked lane.</span></li>
  </ul>
+ <button id="rst" class="alt">Reset my progress</button>
 </div>
 <div id="deckv" class="view" hidden><h1>My cards</h1><p id="dinfo" role="status"></p><h2>Starting cards</h2><div class="grid" id="dst"></div><h2>Rest of your deck</h2><div class="grid" id="din"></div><h2>Not in your deck</h2><div class="grid" id="dout"></div><button class="big" id="ddone">Done</button></div>
 <div id="armv" class="view" hidden><h1>All weapons</h1><p>Weapons are free. Each one just needs time to recharge.</p><div id="armory"></div><button class="big" id="adone">Done</button></div>
+<div id="resetv" class="view" hidden><h1>Are you sure?</h1><p id="rinfo"></p><button class="big" id="rno">Keep my progress</button><button class="alt" id="ryes">Yes, erase it all</button></div>
 <div id="packv" class="view" hidden><h1 id="ph">Supply pack</h1><p id="pinfo" role="status"></p><button id="crate" aria-label="Open the crate"><canvas></canvas></button><div id="got"></div><button class="big" id="pdone" hidden>Collect</button></div>
 </div>
 <script>
@@ -234,8 +238,9 @@ function clean(o){const ok=k=>typeof k==='string'&&Object.hasOwn(CARDS,k),n=v=>M
  const cards=(Array.isArray(o.cards)?o.cards:[]).filter(k=>EXTRA.includes(k)),own=[...BASE,...cards],stars={};
  for(const k of own)if(o.stars&&n(o.stars[k]))stars[k]=Math.min(MAX_STARS,n(o.stars[k]));
  let deck=[...new Set(Array.isArray(o.deck)?o.deck:[])].filter(k=>ok(k)&&own.includes(k));if(deck.length!==8)deck=[...BASE];
- return{wins:n(o.wins),opened:n(o.opened),cards:[...new Set(cards)],stars,deck,at:n(o.at)}}
-function merge(a,b){const m={wins:Math.max(a.wins,b.wins),opened:Math.max(a.opened,b.opened),cards:[...new Set([...a.cards,...b.cards])],stars:{...a.stars},deck:(a.at>=b.at?a:b).deck,at:Math.max(a.at,b.at)};
+ return{wins:n(o.wins),opened:n(o.opened),cards:[...new Set(cards)],stars,deck,at:n(o.at),epoch:n(o.epoch)}}
+/* epoch is the time of the last reset: the newest reset wins, so another device can't bring erased cards back */
+function merge(a,b){if(a.epoch!==b.epoch)return a.epoch>b.epoch?a:b;const m={epoch:a.epoch,wins:Math.max(a.wins,b.wins),opened:Math.max(a.opened,b.opened),cards:[...new Set([...a.cards,...b.cards])],stars:{...a.stars},deck:(a.at>=b.at?a:b).deck,at:Math.max(a.at,b.at)};
  for(const k in b.stars)m.stars[k]=Math.max(m.stars[k]||0,b.stars[k]);return clean(m)}
 try{P=clean(JSON.parse(localStorage.getItem('wf-progress'))||{})}catch{}
 let cloud=null,busy=false,dirty=false;
@@ -246,7 +251,7 @@ async function connect(){try{const use=window.claude?.use;if(!use)return;const[d
  const id=await user.id();if(!id)return;const doc=db.doc('data/users/'+id+'/progress');let first=true;
  doc.onSnapshot(q=>{if(q.metadata?.fromCache)return;const c=q.exists?clean(q.data()):null,m=c?merge(P,c):P,same=c&&JSON.stringify({...m,at:0})===JSON.stringify({...c,at:0});
   P=m;try{localStorage.setItem('wf-progress',JSON.stringify(P))}catch{}
-  if(first){first=false;cloud=doc;if(!same&&(P.wins||P.opened))push()}
+  if(first){first=false;cloud=doc;if(!same&&(P.wins||P.opened||P.epoch))push()}
   if($('deckv').hidden)showProgress()},()=>{})}catch{}}
 const packs=()=>Math.max(0,STARTER_PACKS+Math.floor(P.wins/WINS_PER_PACK)-P.opened);
 function openPack(){if(!packs())return[];const got=[],add=shuf(EXTRA.filter(k=>!P.cards.includes(k))).slice(0,NEW_PER_PACK);
@@ -706,10 +711,10 @@ function setSkill(d){skill=d;try{localStorage.setItem('wf-skill',d)}catch{}docum
 $('diff').onclick=e=>{if(e.target.dataset.d)setSkill(+e.target.dataset.d)};setSkill(skill);
 function audio(){try{ac=ac||new AudioContext();ac.resume()}catch{}}
 function pause(){if(S.mode!=='play'||S.pause)return;S.pause=true;trigger=false;panel('Paused','Take a breath. The battle is waiting for you.','Keep playing',false)}
-function panel(t,m,b,setup){$('ttl').textContent=t;$('msg').textContent=m;$('go').textContent=b;$('how').hidden=true;$('setup').hidden=!setup;view('box');showProgress();$('over').hidden=false}
+function panel(t,m,b,setup){$('ttl').textContent=t;$('msg').textContent=m;$('go').textContent=b;$('how').hidden=true;$('setup').hidden=!setup;$('rst').hidden=!setup;$('again').hidden=setup;view('box');showProgress();$('over').hidden=false}
 function showEnd(){const w=S.win===0,[a,b]=S.lost,n=x=>x===3?'the headquarters':x+(x===1?' tower':' towers');
  panel(w?'Victory!':'Defeat',a===b?`Towers were tied, so the side with less damage won.`:`You destroyed ${n(b)}. The enemy destroyed ${n(a)}.`,'Play again',true)}
-const view=v=>{for(const i of['box','deckv','packv','armv'])$(i).hidden=i!==v;$('over').scrollTop=0};
+const view=v=>{for(const i of['box','deckv','packv','armv','resetv'])$(i).hidden=i!==v;$('over').scrollTop=0};
 function showProgress(){const n=packs(),w=P.wins%WINS_PER_PACK,left=WINS_PER_PACK-w;$('openp').hidden=!n;$('openp').textContent=n>1?`Open pack (${n})`:'Open pack';
  $('pt').textContent=n?(P.opened?'You earned a pack!':'Your free starter pack is here!'):`${left} more win${left===1?'':'s'} for a pack`;$('pips').innerHTML=Array.from({length:WINS_PER_PACK},(_,i)=>`<i class="${n||i<w?'on':''}"></i>`).join('')}
 const cardHTML=(k,tag='button')=>`<${tag} class="card" data-c="${k}"><b>${CARDS[k].cost}</b><span class="st">${'<i></i>'.repeat(P.stars[k]||0)}</span><canvas></canvas><span>${CARDS[k].name}</span></${tag}>`;
@@ -722,6 +727,10 @@ function showDeck(note){const own=[...BASE,...P.cards],lock=EXTRA.length-P.cards
 const mark=()=>$('deckv').querySelectorAll('[data-c]').forEach(c=>{c.classList.toggle('sel',c.dataset.c===held);c.setAttribute('aria-pressed',c.dataset.c===held)});
 $('allw').onclick=()=>{view('armv');$('armory').innerHTML=Object.values(NATIONS).map(n=>`<section><h2><canvas data-f="${n.k}"></canvas>${n.name}</h2>${ARMORY[n.k].map(k=>`<div><canvas data-w="${k}" data-n="${n.k}"></canvas><span><strong>${WEAPONS[k].name}</strong>${WEAPONS[k].about} Recharges in ${WEAPONS[k].wait} seconds.</span></div>`).join('')}</section>`).join('');
  $('armory').querySelectorAll('[data-f]').forEach(c=>flagIcon(c,c.dataset.f));$('armory').querySelectorAll('[data-w]').forEach(c=>{over=NATIONS[c.dataset.n];weaponIcon(c,c.dataset.w);over=null})};
+$('again').onclick=()=>{audio();$('over').hidden=true;sel=null;ptr=null;fresh('play');say('New battle!')};
+$('rst').onclick=()=>{const c=(n,w)=>n+' '+w+(n===1?'':'s');view('resetv');$('rinfo').textContent=`This erases your ${c(P.wins,'win')}, ${c(P.cards.length,'new card')} and all your upgrades. You can't get them back, but you will get a new starter pack.`};
+$('rno').onclick=()=>view('box');
+$('ryes').onclick=()=>{P=clean({epoch:Date.now()});save();view('box');showProgress()};
 $('adone').onclick=()=>view('box');
 $('mydeck').onclick=()=>{deck=[...P.deck];held=null;view('deckv');showDeck()};
 $('deckv').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const k=c.dataset.c;
