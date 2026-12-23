@@ -164,13 +164,13 @@ const PLANES={
  supply:{hp:9999,speed:100,r:18}
 };
 /* Easy, Medium, Hard, General. en = how fast the computer gets energy (1 = same as you). dmg = how hard it hits (1 = same as you).
-   wp = how fast the computer's country weapons recharge (1 = same as yours). bunk = extra seconds it waits before each bunker. Bigger numbers make the game harder. */
-const SKILL=[{en:.45,dmg:.6,think:3.2,bunk:12,wp:.3},{en:.9,dmg:.9,think:1.5,bunk:4,wp:.4},{en:1.05,dmg:.9,think:.8,bunk:1.5,wp:.45},{en:1.15,dmg:1,think:.8,bunk:.5,wp:.6}];
+   armor = how many times more health the enemy's towers and headquarters have. wp = how fast the computer's country weapons recharge (1 = same as yours). bunk = extra seconds it waits before each bunker. Bigger numbers make the game harder. */
+const SKILL=[{en:.7,dmg:1,think:2.5,bunk:9,wp:1.5,armor:22},{en:1.4,dmg:1.5,think:1.2,bunk:3,wp:3,armor:22},{en:1.8,dmg:1.9,think:.8,bunk:1,wp:4,armor:22},{en:2.2,dmg:2.3,think:.6,bunk:0,wp:5,armor:22}];
 /* YOUR BIG GUN: the one you aim and fire yourself. building = share of the damage that buildings take. */
 const GUN={reload:1.5,dmg:26,splash:22,air:75,airSplash:34,building:.3,speed:520};
 /* YOUR TROOPS, TOWERS AND BUNKERS also shoot where you touch, if the spot is near enough. range: 1.2 = 20% farther than when they aim themselves. hold = seconds one tap lasts. */
 const AIM={range:1.2,hold:.9,near:16,nearAir:32};
-const FAIR={wp:1,en:1,dmg:1,think:1.7,bunk:3};
+const FAIR={armor:1,wp:1,en:1,dmg:1,think:1.7,bunk:3};
 /* After you open this many packs (not counting the starter pack), the computer starts using new cards too: one for each pack, up to the maximum. */
 const FOE_NEW_AFTER=2, FOE_NEW_MAX=6;
 /* POWERS: every country has one. 1.1 means 10% more. */
@@ -271,7 +271,7 @@ function fresh(mode){
   add('tower',s,BR[0],y(434));add('tower',s,BR[1],y(434));add('hq',s,W/2,y(482))}
  fx=[];sel=null}
 const pw=(s,k)=>s>=0&&nat[s]===k?POWER[k]:1,isTank=k=>k==='tank'||k==='heavy',isFoot=k=>CARDS[k]&&!CARDS[k].spell&&!CARDS[k].armor&&!CARDS[k].build;
-const tough=(s,k)=>PLANES[k]?pw(s,'poland'):BUILD[k]?pw(s,'uk'):isTank(k)?pw(s,'ussr'):isFoot(k)?pw(s,'japan'):1;
+const tough=(s,k)=>PLANES[k]?pw(s,'poland'):BUILD[k]?pw(s,'uk')*(s===1&&S.mode==='play'&&k!=='bunker'?SKILL[skill].armor:1):isTank(k)?pw(s,'ussr'):isFoot(k)?pw(s,'japan'):1;
 const reach=e=>DEF[e.k].range*(isTank(e.k)?pw(e.s,'germany'):1);
 function foeDeck(){const won=P.opened-STARTER_PACKS,n=won<FOE_NEW_AFTER?0:Math.min(FOE_NEW_MAX,won);return[...shuf(BASE).slice(n),...shuf(EXTRA).slice(0,n)]}
 const boost=(s,k)=>1+STAR_POWER*(s===0&&S.up?S.up[k]||0:0);
