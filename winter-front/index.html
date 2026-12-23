@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Winter front</title>
-<meta name="claude:search" content="A toy-soldier battle game set in a snowy World War 2 winter. The player picks one of eight countries, each with its own uniform, hat and special power, then taps cards to send troops, tanks and bunkers across two bridges against another country run by the computer, and aims and fires the headquarters gun by hand, while bombers, fighters and supply planes suddenly fly over. A free starter pack and another every three wins give new cards and upgrades, and players choose their deck and starting hand. A real-time tower battle and card strategy game similar to Clash Royale.">
+<meta name="claude:search" content="A toy-soldier battle game set in a snowy World War 2 winter. The player picks one of eight countries, each with its own uniform, hat and special power, then taps cards to send troops, tanks and bunkers across two bridges against another country run by the computer, and aims and fires the headquarters gun and all nearby troops by hand, while bombers, fighters and supply planes suddenly fly over. A free starter pack and another every three wins give new cards and upgrades, and players choose their deck and starting hand. A real-time tower battle and card strategy game similar to Clash Royale.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@500;700&display=swap">
 <style>
@@ -23,7 +23,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .score canvas{width:24px;height:16px;border-radius:2px;outline:2px solid var(--blue)}#f1{outline-color:var(--red)!important}
 #field{position:relative;display:grid;place-items:center;overflow:hidden}
 #cv{display:block;cursor:crosshair;touch-action:none;border-radius:6px;box-shadow:0 0 0 4px var(--gd)}
-#note{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);background:var(--gd);padding:6px 16px;border-radius:6px;font-weight:700;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s;max-width:88%}
+#note{position:absolute;width:max-content;top:31%;left:50%;transform:translate(-50%,-50%);background:var(--gd);padding:6px 16px;border-radius:6px;font-weight:700;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s;max-width:88%}
 #note.on{opacity:1}#note.bad{background:#b52e1c}
 #panel{padding:8px 12px 12px}
 #bar{height:22px;background:var(--gd);border-radius:6px;position:relative;overflow:hidden;margin-bottom:8px}
@@ -104,7 +104,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <ul id="how">
   <li><canvas data-k="tank"></canvas><span>Knock down more enemy towers in 3 minutes, or destroy their headquarters to win right away.</span></li>
   <li><canvas data-k="rifle"></canvas><span>Tap a card, then tap your side of the snow. Blue bases are yours and red bases are the enemy.</span></li>
-  <li><canvas data-k="hq"></canvas><span>Shoot the big gun yourself! With no card picked, touch the map where you want to fire. Hold to keep shooting. Aim ahead of planes.</span></li>
+  <li><canvas data-k="hq"></canvas><span>Shoot it yourself! With no card picked, touch the map. Your big gun and all your troops in range fire there. Yellow arrows show who can reach. Hold to keep shooting.</span></li>
   <li><canvas data-k="bunker"></canvas><span>You get a free bunker every 10 seconds. It stays until someone blows it up.</span></li>
   <li><canvas data-k="plane"></canvas><span>Aircraft can show up at any moment. When the siren sounds, watch the marked lane.</span></li>
  </ul>
@@ -154,6 +154,8 @@ const PLANES={
 const SKILL=[{en:.45,dmg:.6,think:3.2,bunk:12},{en:.9,dmg:.9,think:1.5,bunk:4},{en:1.05,dmg:.9,think:.8,bunk:1.5},{en:1.15,dmg:1,think:.8,bunk:.5}];
 /* YOUR BIG GUN: the one you aim and fire yourself. building = share of the damage that buildings take. */
 const GUN={reload:1.5,dmg:26,splash:22,air:75,airSplash:34,building:.3,speed:520};
+/* YOUR TROOPS also shoot where you touch, if the spot is near enough. range: 1.2 = 20% farther than when they aim themselves. hold = seconds one tap lasts. */
+const AIM={range:1.2,hold:.9,near:16,nearAir:32};
 const FAIR={en:1,dmg:1,think:1.7,bunk:3};
 /* After you open this many packs (not counting the starter pack), the computer starts using new cards too: one for each pack, up to the maximum. */
 const FOE_NEW_AFTER=2, FOE_NEW_MAX=6;
@@ -266,6 +268,14 @@ function fire(x,y){const h=S.e.find(e=>e.k==='hq'&&e.s===0&&e.hp>0);if(!h||S.mod
  const gy=h.y-35;h.a=Math.atan2(y-gy,x-h.x);h.cd=3;S.gun=GUN.reload;const m=pw(0,'uk'),sx=h.x+Math.cos(h.a)*23,sy=gy+Math.sin(h.a)*23;
  S.shots.push({mine:1,x:sx,y:sy,tx:x,ty:y,id:0,s:0,t:0,dur:Math.max(.08,Math.hypot(x-sx,y-sy)/GUN.speed),dmg:GUN.dmg*m,air:GUN.air*m,shell:1});
  fx.push({k:'boom',x:sx,y:sy,r:8,t:0,d:.2});beep('gun');return true}
+function command(x,y){if(S.mode!=='play')return;S.order={x,y,t:AIM.hold};fire(x,y)}
+const obeys=(e,p)=>e.s===0&&e.type==='troop'&&DEF[e.k].dmg>0&&S.t-e.born>(DEF[e.k].land||.5)&&dist(e,p)<=reach(e)*AIM.range;
+function aimed(e){const o=S.order,d=DEF[e.k];e.a=Math.atan2(o.y-e.y,o.x-e.x);if(e.cd>0)return;e.cd=d.rate/(isFoot(e.k)?pw(0,'italy'):1);
+ S.shots.push({by:e.k,up:e.up||1,x:e.x+Math.cos(e.a)*d.r,y:e.y-5+Math.sin(e.a)*d.r,tx:o.x,ty:o.y,id:0,s:0,t:0,dur:Math.max(.03,dist(e,o)/(d.shell?190:520)),shell:d.shell||0});beep(d.shell?'gun':'shot')}
+function landAimed(q){const d=DEF[q.by],dmg=d.dmg*q.up;if(d.splash)return blast(0,q.tx,q.ty,d.splash,dmg);
+ let t=null,b=0;for(const e of S.e){if(e.s!==1||e.hp<=0||(e.type==='air'&&!d.air))continue;const g=Math.hypot(e.x-q.tx,e.y-q.ty)-(e.type==='air'?AIM.nearAir:DEF[e.k].r+AIM.near);if(g<b){b=g;t=e}}
+ if(d.shell)boom(q.tx,q.ty,9);if(!t){if(!d.shell)puff(q.tx,q.ty,1,'#fff');return}
+ hit(t,dmg*(d.vsArmor&&(t.type==='build'||DEF[t.k].armor)?d.vsArmor:1)*(t.type==='air'?d.air:1))}
 function land(q){blast(0,q.tx,q.ty,GUN.splash,q.dmg,GUN.building);for(const e of S.e)if(e.type==='air'&&e.s===1&&e.hp>0&&Math.hypot(e.x-q.tx,e.y-q.ty)<GUN.airSplash)hit(e,q.air);beep('boom')}
 function walk(e,x,y,dt){const d=DEF[e.k];
  if((e.y<R)!==(y<R)){const b=Math.abs(e.x-BR[0])+Math.abs(x-BR[0])*.3<Math.abs(e.x-BR[1])+Math.abs(x-BR[1])*.3?BR[0]:BR[1],up=e.y>R;
@@ -337,11 +347,11 @@ function step(dt){S.t+=dt;S.left-=dt;
  const fast=S.left<60||S.ot?2:1;
  for(const s of[0,1]){const p=S.p[s],lv=S.mode==='demo'?FAIR:s?SKILL[skill]:null;
   p.en=Math.min(10,p.en+dt/ENERGY_EVERY*fast*(lv?lv.en:1));p.bunk-=dt;if(lv)think(s,lv,dt)}
- S.gun=Math.max(0,(S.gun||0)-dt);if(trigger&&ptr&&!sel&&inside(ptr))fire(ptr.x,ptr.y);
+ S.gun=Math.max(0,(S.gun||0)-dt);if(S.order&&(S.order.t-=dt)<=0)S.order=null;if(trigger&&ptr&&!sel&&inside(ptr))command(ptr.x,ptr.y);
  airforce(dt);
  for(const e of S.e){if(e.hp<=0)continue;e.cd-=dt;e.look-=dt;e.flash-=dt;
   if(e.type==='air')plane(e,dt);
-  else if(e.type==='troop'){if(S.t-e.born>(DEF[e.k].land||.5))troop(e,dt)}
+  else if(e.type==='troop'){if(S.t-e.born>(DEF[e.k].land||.5)){if(S.order&&obeys(e,S.order))aimed(e);else troop(e,dt)}}
   else if(DEF[e.k].life){if(S.t-e.born>DEF[e.k].life){e.hp=0;puff(e.x,e.y-8,14,'#fff')}}
   else if(e.cd<=0){const t=findTarget(e);if(t){shoot(e,t);e.cd=DEF[e.k].rate}else e.cd=.15}}
  const tr=S.e.filter(e=>e.type!=='air'&&e.hp>0);
@@ -354,7 +364,7 @@ function step(dt){S.t+=dt;S.left-=dt;
   a.x=Math.max(8,Math.min(W-8,a.x));a.y=Math.max(8,Math.min(H-8,a.y));
   for(const c of S.crates)if(!c.got&&c.t>.8&&Math.hypot(a.x-c.x,a.y-c.y)<20){c.got=1;S.p[a.s].en=Math.min(10,S.p[a.s].en+4);say(a.s?'The enemy took the crate':'Crate! 4 extra energy',a.s===1);beep('win')}}
  for(const q of S.shots){q.t+=dt;const t=get(q.id);if(t){q.tx=t.x;q.ty=t.y-4}
-  if(q.t>=q.dur){q.dead=1;if(q.mine)land(q);else if(q.splash)blast(q.s,q.tx,q.ty+4,q.splash,q.dmg);else{if(q.shell)boom(q.tx,q.ty,9);hit(t,q.dmg*power(q.s))}}}
+  if(q.t>=q.dur){q.dead=1;if(q.mine)land(q);else if(q.by)landAimed(q);else if(q.splash)blast(q.s,q.tx,q.ty+4,q.splash,q.dmg);else{if(q.shell)boom(q.tx,q.ty,9);hit(t,q.dmg*power(q.s))}}}
  for(const k of S.strikes){k.t-=dt;if(k.t<=0){k.dead=1;k.bomb?blast(k.s,k.x,k.y,27,85*(k.up||1),1):blast(k.s,k.x,k.y,26,CARDS.barrage.dmg*(k.up||1),.6);beep('boom')}}
  for(const c of S.crates)c.t+=dt;
  S.e=S.e.filter(e=>e.hp>0);S.shots=S.shots.filter(q=>!q.dead);S.strikes=S.strikes.filter(q=>!q.dead);S.crates=S.crates.filter(c=>!c.got);
@@ -509,7 +519,8 @@ function draw(dt){C.setTransform(sc,0,0,sc,0,0);C.drawImage(bg,0,0,W,H);
   if(!anywhere(sel)){C.fillStyle='#e2442f30';C.fillRect(0,0,W,R+26)}
   if(ptr){const ok=canPlace(sel,0,ptr.x,ptr.y),d=DEF[sel];C.strokeStyle=ok?'#1d5fa8':'#e2442f';C.lineWidth=2;C.setLineDash([6,5]);C.beginPath();C.arc(ptr.x,ptr.y,d.radius||d.range||(sel==='airraid'?0:d.r+4),0,7);C.stroke();C.setLineDash([]);
    if(!d.spell){C.save();C.globalAlpha=ok?.75:.35;C.translate(ptr.x,ptr.y);sprite(C,{k:sel,s:0,a:-Math.PI/2});C.restore()}}}
- if(!sel&&ptr&&S.mode==='play'&&!S.pause&&inside(ptr)){const{x,y}=ptr,g=1-(S.gun||0)/GUN.reload;C.lineWidth=5;C.strokeStyle='#ffffffb0';C.beginPath();C.arc(x,y,GUN.splash*.7,0,7);C.stroke();C.lineWidth=2.6;C.strokeStyle='#e2442f';C.beginPath();C.arc(x,y,GUN.splash*.7,-Math.PI/2,-Math.PI/2+g*Math.PI*2);C.stroke();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])ln(C,x+a*10,y+b*10,x+a*24,y+b*24,2.2,'#e2442f');el(C,x,y,2,2,'#e2442f')}
+ if(!sel&&ptr&&S.mode==='play'&&!S.pause&&inside(ptr)){const{x,y}=ptr;for(const e of S.e)if(obeys(e,ptr)){const Y=e.y-(DEF[e.k].armor?27:31);C.fillStyle='#1c2419';C.beginPath();C.moveTo(e.x-6.5,Y-7.5);C.lineTo(e.x+6.5,Y-7.5);C.lineTo(e.x,Y+2);C.fill();C.fillStyle='#ffd84a';C.beginPath();C.moveTo(e.x-4.5,Y-6.3);C.lineTo(e.x+4.5,Y-6.3);C.lineTo(e.x,Y);C.fill()}
+  const g=1-(S.gun||0)/GUN.reload;C.lineWidth=5;C.strokeStyle='#ffffffb0';C.beginPath();C.arc(x,y,GUN.splash*.7,0,7);C.stroke();C.lineWidth=2.6;C.strokeStyle='#e2442f';C.beginPath();C.arc(x,y,GUN.splash*.7,-Math.PI/2,-Math.PI/2+g*Math.PI*2);C.stroke();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])ln(C,x+a*10,y+b*10,x+a*24,y+b*24,2.2,'#e2442f');el(C,x,y,2,2,'#e2442f')}
  for(const k of S.strikes)if(k.first){C.strokeStyle='#e2442f';C.lineWidth=2.5;C.beginPath();C.arc(k.cx,k.cy,k.r,0,7);C.stroke()}
  for(const c of S.crates){const h=Math.max(0,1-c.t/.8)*70;C.save();C.translate(c.x,c.y-h);if(h){C.fillStyle='#fff';C.beginPath();C.arc(0,-26,16,Math.PI,0);C.fill();ln(C,-15,-26,0,-6,1,'#789');ln(C,15,-26,0,-6,1,'#789')}
   rr(C,-9,-9,18,16,2,'#6b4a26');rr(C,-9,-9,18,5,2,'#c28b4c');rr(C,-2,-9,4,16,0,'#f0c94a');C.restore()}
@@ -550,7 +561,7 @@ cards.forEach((c,i)=>{c.addEventListener('pointerdown',e=>{if(S.mode!=='play'||S
  c.addEventListener('pointerup',e=>{if(!drag)return;const p=toMap(e);if(drag.mv){if(inside(p))tryPlay(p)}else if(drag.was)sel=null;drag=null});
  c.addEventListener('pointercancel',()=>{drag=null;ptr=null});
  c.addEventListener('click',e=>{if(e.detail===0&&S.mode==='play')sel=keyOf(i)})});
-cv.addEventListener('pointerdown',e=>{ptr=toMap(e);if(!sel&&S.mode==='play'&&!S.pause){trigger=true;fire(ptr.x,ptr.y)}cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointerdown',e=>{ptr=toMap(e);if(!sel&&S.mode==='play'&&!S.pause){trigger=true;command(ptr.x,ptr.y)}cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{ptr=toMap(e)});
 cv.addEventListener('pointercancel',()=>{trigger=false;ptr=null});
 cv.addEventListener('pointerup',e=>{trigger=false;const p=toMap(e);if(inside(p))tryPlay(p);if(e.pointerType!=='mouse')ptr=null});
@@ -588,7 +599,7 @@ $('crate').onclick=()=>{const g=openPack();beep('boom');beep('win');$('crate').h
  $('pinfo').textContent=g.some(o=>o.fresh)?'New cards! Tap My cards to use them.':g.length?'Your cards got stronger!':'You have found and upgraded everything!';
  $('got').innerHTML=g.map((o,i)=>`<div style="animation-delay:${i*.35}s">${cardHTML(o.k,'div')}<p><strong>${o.fresh?'New card!':'Upgrade! 5% stronger'}</strong>${ABOUT[o.k]}</p></div>`).join('');paint($('got'))};
 $('pdone').onclick=()=>{view('box');showProgress()};
-$('go').onclick=()=>{audio();$('over').hidden=true;if(S.pause)S.pause=false;else{fresh('play');say('Touch the map to fire your big gun!')}};
+$('go').onclick=()=>{audio();$('over').hidden=true;if(S.pause)S.pause=false;else{fresh('play');say('Touch the map to aim and shoot!')}};
 $('pause').onclick=pause;$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Sound':'Muted';$('snd').setAttribute('aria-pressed',sound)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function flagIcon(c,k){c.width=72;c.height=48;flagArt(c.getContext('2d'),k,72,48)}
@@ -614,7 +625,7 @@ function start(d){if(d?.nat)setNat(d.nat);if(d?.S?.mode==='play'){S=d.S;skill=d.
  showProgress();connect();
  const ro=new ResizeObserver(size);ro.observe($('field'));size();requestAnimationFrame(n=>{prev=n;loop(n)})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,skill,nat}));
-self.front={get S(){return S},fresh,step,play,setSkill,setNat,fire,get P(){return P},openPack};
+self.front={get S(){return S},fresh,step,play,setSkill,setNat,fire,command,get P(){return P},openPack};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
