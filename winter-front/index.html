@@ -31,7 +31,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),var(--gd) calc(10% - 2px) 10%)}
 #bar b{position:absolute;inset:0;z-index:1;font-size:14px;line-height:22px;text-align:center;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
 #weps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
-#weps button{position:relative;overflow:hidden;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px;align-items:center;text-align:left;background:#f0c94a;color:#1e2819;padding:3px 5px;font-size:14px;line-height:1.05;min-height:46px;touch-action:none}
+#weps button{position:relative;overflow:hidden;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px;align-items:center;text-align:left;background:#f0c94a;color:#1e2819;padding:3px 4px;font-size:13px;line-height:1.05;min-height:46px;touch-action:none}
 #weps canvas{width:36px;height:35px;pointer-events:none}#weps button.wait{background:#a9b5a0}#weps i{position:absolute;inset:auto auto 0 0;width:46px;height:0;background:#0008;pointer-events:none}#weps b{position:absolute;inset:0 auto 0 0;width:46px;display:grid;place-items:center;font-size:20px;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000}
 #weps button.sel{outline:4px solid #fff}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.hd button{background:var(--snow);color:#1e2819;padding:0 12px;font-size:15px;margin:8px 0 6px}
@@ -115,14 +115,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <li><canvas data-k="tank"></canvas><span>Knock down more enemy towers in 3 minutes, or destroy their headquarters to win right away.</span></li>
   <li><canvas data-k="rifle"></canvas><span>Tap a card, then tap your side of the snow. Blue bases are yours and red bases are the enemy.</span></li>
   <li><canvas data-k="hq"></canvas><span>Shoot it yourself! With no card picked, touch the map. Your big gun, troops, towers and bunkers in range all fire there. Yellow arrows show who can reach. Hold to keep shooting.</span></li>
-  <li><canvas data-k="barrage"></canvas><span>The three yellow buttons are your country's own weapons. They are free, but need time to recharge. The enemy has weapons too!</span></li>
+  <li><canvas data-k="barrage"></canvas><span>The three yellow buttons are your country's own weapons. They are free and never run out! Tap one, then hold your finger on the map to rain fire. Tap the button again to put it away.</span></li>
   <li><canvas data-k="bunker"></canvas><span>You get a free bunker every 10 seconds. It stays until someone blows it up.</span></li>
   <li><canvas data-k="plane"></canvas><span>Aircraft can show up at any moment. When the siren sounds, watch the marked lane.</span></li>
  </ul>
  <button id="rst" class="alt">Reset my progress</button>
 </div>
 <div id="deckv" class="view" hidden><h1>My cards</h1><p id="dinfo" role="status"></p><h2>Starting cards</h2><div class="grid" id="dst"></div><h2>Rest of your deck</h2><div class="grid" id="din"></div><h2>Not in your deck</h2><div class="grid" id="dout"></div><button class="big" id="ddone">Done</button></div>
-<div id="armv" class="view" hidden><h1>All weapons</h1><p>Weapons are free. Each one just needs time to recharge.</p><div id="armory"></div><button class="big" id="adone">Done</button></div>
+<div id="armv" class="view" hidden><h1>All weapons</h1><p>Use your country's weapons as often as you like. No waiting!</p><div id="armory"></div><button class="big" id="adone">Done</button></div>
 <div id="resetv" class="view" hidden><h1>Are you sure?</h1><p id="rinfo"></p><button class="big" id="rno">Keep my progress</button><button class="alt" id="ryes">Yes, erase it all</button></div>
 <div id="packv" class="view" hidden><h1 id="ph">Supply pack</h1><p id="pinfo" role="status"></p><button id="crate" aria-label="Open the crate"><canvas></canvas></button><div id="got"></div><button class="big" id="pdone" hidden>Collect</button></div>
 </div>
@@ -187,6 +187,9 @@ const NATIONS={
  italy:{name:'Italy',m:'#93a58c',p:'#7b8c76',v:'#bfa262',hc:'#6d7d62',hat:'plume'},
  japan:{name:'Japan',m:'#d0ab4e',p:'#b8923c',v:'#96843f',hc:'#c09a42',hat:'flaps'}
 };
+/* FREE_FIRE: true = your weapons never need to recharge. false = you wait too, like the computer does.
+   RAIN = seconds between shots while you hold your finger down. LIMIT keeps the game from freezing. */
+const FREE_FIRE=true, RAIN=.22, LIMIT={troops:70,boats:12,planes:18,mines:72};
 /* COUNTRY WEAPONS: free to use, but each takes "wait" seconds to recharge.
    now = goes off as soon as you tap it. own = place it on your side. lane = pick a lane. The rest can be aimed anywhere. */
 const WEAPONS={
@@ -262,7 +265,7 @@ function openPack(){if(!packs())return[];const got=[],add=shuf(EXTRA.filter(k=>!
 function fresh(mode){
  S={boats:[],mines:[],cold:[0,0],mode,t:0,left:GAME_TIME,ot:false,id:1,e:[],shots:[],strikes:[],crates:[],lost:[0,0],pause:false,
   up:mode==='play'?{...P.stars}:{},
-  p:[0,1].map(s=>{const d=mode!=='play'?shuf(BASE):s?shuf(foeDeck()):[...P.deck.slice(0,4),...shuf(P.deck.slice(4))];return{en:5*pw(s,'usa'),hand:d.slice(0,4),next:d.slice(4),bunk:4,think:2,w:ARMORY[nat[s]].map(k=>WEAPONS[k].wait*.45)}}),
+  p:[0,1].map(s=>{const d=mode!=='play'?shuf(BASE):s?shuf(foeDeck()):[...P.deck.slice(0,4),...shuf(P.deck.slice(4))];return{en:5*pw(s,'usa'),hand:d.slice(0,4),next:d.slice(4),bunk:4,think:2,w:ARMORY[nat[s]].map(k=>FREE_FIRE&&!s&&mode==='play'?0:WEAPONS[k].wait*.45)}}),
   air:{next:rnd(12,18),bag:[],inc:null}};
  for(const s of[0,1]){const y=v=>s?H-v:v;
   add('tower',s,BR[0],y(434));add('tower',s,BR[1],y(434));add('hq',s,W/2,y(482))}
@@ -302,8 +305,11 @@ const power=s=>s===1&&S.mode==='play'?SKILL[skill].dmg:1;
 function bomb(s,x,y,t,R,D,B,o){S.strikes.push({s,x,y,t,R,D,B,...o})}
 function scatter(s,k,x,y,wait,gap,R,B,o){const w=WEAPONS[k];for(let n=0;n<w.shells;n++){const a=rnd(0,7),q=w.radius*.8*Math.sqrt(Math.random());bomb(s,x+Math.cos(a)*q,y+Math.sin(a)*q,wait+n*gap,R,w.dmg,B,{cx:x,cy:y,r:w.radius,first:!n,...o})}}
 function plane2(s,k,x,back=0){add(k,s,x,s?-40-back:H+40+back)}
-function unleash(s,k,x,y){const p=S.p[s],i=ARMORY[nat[s]].indexOf(k),w=WEAPONS[k];if(i<0||p.w[i]>0||(!w.now&&!canPlace(k,s,x,y)))return false;
- p.w[i]=w.wait;const Y=v=>s?H-v:v,up=s?-1:1,ring={cx:x,cy:y,r:w.radius,first:1};
+const free=s=>FREE_FIRE&&s===0&&S.mode==='play';
+function full(s,k){const n=f=>S.e.filter(e=>e.s===s&&f(e)).length;
+ return['tankrush','bikes','bear','raid'].includes(k)?n(e=>e.type==='troop')>=LIMIT.troops:['wave','spitfire','aces','carrier'].includes(k)?n(e=>e.type==='air')>=LIMIT.planes:SHIPS[k]?S.boats.filter(b=>b.s===s).length>=LIMIT.boats:false}
+function unleash(s,k,x,y){const p=S.p[s],i=ARMORY[nat[s]].indexOf(k),w=WEAPONS[k];if(S.mode==='over')return false;if(full(s,k)){if(!s)say('The battlefield is full! Wait a moment',true);return false}if(i<0||p.w[i]>0||(!w.now&&!canPlace(k,s,x,y)))return false;
+ p.w[i]=free(s)?0:w.wait;const Y=v=>s?H-v:v,up=s?-1:1,ring={cx:x,cy:y,r:w.radius,first:1};
  switch(k){
  case'atom':bomb(s,x,y,2.6,w.radius,w.dmg,.45,{...ring,atom:1});beep('siren');break;
  case'wave':for(const b of BR)plane2(s,'bomber',b);break;
@@ -322,10 +328,10 @@ function unleash(s,k,x,y){const p=S.p[s],i=ARMORY[nat[s]].indexOf(k),w=WEAPONS[k
  case'bunkers':for(const d of[0,-36,36])if(canPlace('bunker',s,x+d,y)){add('bunker',s,x+d,y);puff(x+d,y,8,'#fff')}break;
  case'bear':add('bear',s,x,y);break;
  case'raid':for(let n=0;n<4;n++)add('para',s,Math.max(8,Math.min(W-8,x+(n%2?11:-11))),y+(n>1?9:-9));break;
- case'mines':for(let n=0;n<6;n++)S.mines.push({s,x:Math.max(8,Math.min(W-8,x+(n%3-1)*26)),y:y+(n>2?13:-13)});break;
- default:for(let n=0;n<(k==='speedboats'?2:1);n++)S.boats.push({k,s,x:s?W+70+n*48:-70-n*48,y:R+(s?-6:5)+n*4,cd:0})}
- beep('drop');say(s?`${NATIONS[nat[1]].name}: ${w.name}!`:w.name+'!',s===1);return true}
-function weapons(s,dt,lv){const p=S.p[s];p.w=p.w||ARMORY[nat[s]].map(k=>WEAPONS[k].wait);p.w=p.w.map(v=>Math.max(0,v-dt*(lv?lv.wp:1)));if(!lv||Math.random()>dt*.6)return;
+ case'mines':for(let n=0;n<6;n++)S.mines.push({s,x:Math.max(8,Math.min(W-8,x+(n%3-1)*26)),y:y+(n>2?13:-13)});if(S.mines.length>LIMIT.mines)S.mines.splice(0,6);break;
+ default:const back=S.boats.filter(b=>b.s===s).reduce((m,b)=>Math.max(m,s?b.x-W-70+SHIPS[b.k].len*2:SHIPS[b.k].len*2-70-b.x),0);for(let n=0;n<(k==='speedboats'?2:1);n++)S.boats.push({k,s,x:s?W+70+n*48+back:-70-n*48-back,y:R+(s?-6:5)+n*4,cd:0})}
+ beep('drop');if(s)say(`${NATIONS[nat[1]].name}: ${w.name}!`,true);return true}
+function weapons(s,dt,lv){const p=S.p[s];p.w=p.w||ARMORY[nat[s]].map(k=>WEAPONS[k].wait);p.w=p.w.map(v=>free(s)?0:Math.max(0,v-dt*(lv?lv.wp:1)));if(!lv||Math.random()>dt*.6)return;
  const i=p.w.indexOf(0);if(i<0)return;const k=ARMORY[nat[s]][i],Y=v=>s?H-v:v,foe=S.e.filter(e=>e.s===1-s&&e.type!=='air'),tr=foe.filter(e=>e.type==='troop'),near=tr.filter(e=>s?e.y<R+40:e.y>R-40);
  const lane=near.length?pick(near).lane:Math.random()*2|0;
  if(k==='blizzard'&&tr.length<3)return;
@@ -336,7 +342,7 @@ function weapons(s,dt,lv){const p=S.p[s];p.w=p.w||ARMORY[nat[s]].map(k=>WEAPONS[
  const rad=WEAPONS[k].radius,best=foe.map(e=>({e,n:foe.reduce((a,o)=>a+(dist(o,e)<rad?(o.type==='troop'?1:.6):0),0)})).sort((a,b)=>b.n-a.n)[0];
  if(best&&best.n>=1.6)unleash(s,k,best.e.x,best.e.y)}
 function sail(dt){for(const b of S.boats){const d=SHIPS[b.k];b.x+=d.speed*(b.s?-1:1)*dt;b.cd-=dt;
-  if(b.cd<=0){b.cd=d.rate;const c=S.e.filter(e=>e.s===1-b.s&&e.type!=='air'&&e.hp>0&&Math.hypot(e.x-b.x,e.y-b.y)<d.range);
+  if(b.cd<=0){b.cd=d.rate;const c=S.e.filter(e=>e.s===1-b.s&&e.type!=='air'&&e.hp>0&&Math.hypot(e.x-b.x,e.y-b.y)<d.range+(free(b.s)?55:0));
    if(c.length&&b.x>-20&&b.x<W+20){const t=pick(c),x=b.x+rnd(-.6,.6)*d.len,y=b.y-10;S.shots.push({x,y,tx:t.x+rnd(-9,9),ty:t.y-4+rnd(-7,7),id:0,s:b.s,t:0,dur:Math.hypot(t.x-x,t.y-y)/330,dmg:WEAPONS[b.k].dmg,splash:d.splash,bm:.45,shell:1});fx.push({k:'boom',x,y,r:d.splash*.5,t:0,d:.16});beep('gun')}}
   if(b.s?b.x<-150:b.x>W+150)b.gone=1}
  S.boats=S.boats.filter(b=>!b.gone);
@@ -355,7 +361,8 @@ function shoot(e,t){const d=DEF[e.k];e.a=Math.atan2(t.y-e.y,t.x-e.x);
  const dmg=d.dmg*(e.up||1)*(BUILD[e.k]?pw(e.s,'uk'):1)*(d.vsArmor&&armored?d.vsArmor:1)*(t.type==='air'?d.air:1);
  S.shots.push({x:e.x+Math.cos(e.a)*d.r,y:e.y-(e.type==='build'?10:5)+Math.sin(e.a)*d.r,tx:t.x,ty:t.y-4,id:t.id,s:e.s,t:0,dur:dist(e,t)/(d.shell?190:520),dmg,splash:d.splash||0,shell:d.shell||0});
  beep(d.shell?'gun':'shot')}
-let trigger=false;
+let trigger=false,raining=false,rainT=0;
+const rainy=k=>FREE_FIRE&&k&&WEAPONS[k]&&!WEAPONS[k].own&&k!=='raid';
 function fire(x,y){const h=S.e.find(e=>e.k==='hq'&&e.s===0&&e.hp>0);if(!h||S.mode!=='play'||(S.gun||0)>0)return false;
  const gy=h.y-35;h.a=Math.atan2(y-gy,x-h.x);h.cd=3;S.gun=GUN.reload;const m=pw(0,'uk'),sx=h.x+Math.cos(h.a)*23,sy=gy+Math.sin(h.a)*23;
  S.shots.push({mine:1,x:sx,y:sy,tx:x,ty:y,id:0,s:0,t:0,dur:Math.max(.08,Math.hypot(x-sx,y-sy)/GUN.speed),dmg:GUN.dmg*m,air:GUN.air*m,shell:1});
@@ -441,6 +448,7 @@ function step(dt){S.t+=dt;S.left-=dt;
   p.en=Math.min(10,p.en+dt/ENERGY_EVERY*fast*(lv?lv.en:1));p.bunk-=dt;if(lv)think(s,lv,dt);weapons(s,dt,lv)}
  S.boats=S.boats||[];S.mines=S.mines||[];S.cold=(S.cold||[0,0]).map(v=>Math.max(0,v-dt));sail(dt);
  S.gun=Math.max(0,(S.gun||0)-dt);if(S.order&&(S.order.t-=dt)<=0)S.order=null;if(trigger&&ptr&&!sel&&inside(ptr))command(ptr.x,ptr.y);
+ rainT-=dt;if(raining&&ptr&&rainy(sel)&&inside(ptr)&&rainT<=0){rainT=RAIN;unleash(0,sel,ptr.x,ptr.y)}
  airforce(dt);
  for(const e of S.e){if(e.hp<=0||(e.type==='troop'&&S.cold[e.s]>0))continue;e.cd-=dt;e.look-=dt;e.flash-=dt;
   if(e.type==='air')plane(e,dt);
@@ -459,7 +467,7 @@ function step(dt){S.t+=dt;S.left-=dt;
   for(const c of S.crates)if(!c.got&&c.t>.8&&Math.hypot(a.x-c.x,a.y-c.y)<20){c.got=1;S.p[a.s].en=Math.min(10,S.p[a.s].en+4);say(a.s?'The enemy took the crate':'Crate! 4 extra energy',a.s===1);beep('win')}}
  for(const q of S.shots){q.t+=dt;const t=get(q.id);if(t){q.tx=t.x;q.ty=t.y-4}
   if(q.t>=q.dur){q.dead=1;if(q.mine)land(q);else if(q.by)landAimed(q);else if(q.splash)blast(q.s,q.tx,q.ty+4,q.splash,q.dmg,q.bm??1);else{if(q.shell)boom(q.tx,q.ty,9);hit(t,q.dmg*power(q.s))}}}
- for(const k of S.strikes){k.t-=dt;if(k.t<=0){k.dead=1;if(k.atom)fx.push({k:'atom',x:k.x,y:k.y,r:k.R,t:0,d:2.4});k.R?blast(k.s,k.x,k.y,k.R,k.D,k.B):k.bomb?blast(k.s,k.x,k.y,27,85*(k.up||1),1):blast(k.s,k.x,k.y,26,CARDS.barrage.dmg*(k.up||1),.6);beep('boom')}}
+ for(const k of S.strikes){k.t-=dt;if(k.t<=0){k.dead=1;if(k.atom){const flash=S.t-(S.flash??-9)>2.5;if(flash)S.flash=S.t;fx.push({k:'atom',x:k.x,y:k.y,r:k.R,t:0,d:2.4,flash})}k.R?blast(k.s,k.x,k.y,k.R,k.D,k.B):k.bomb?blast(k.s,k.x,k.y,27,85*(k.up||1),1):blast(k.s,k.x,k.y,26,CARDS.barrage.dmg*(k.up||1),.6);beep('boom')}}
  for(const c of S.crates)c.t+=dt;
  S.e=S.e.filter(e=>e.hp>0);S.shots=S.shots.filter(q=>!q.dead);S.strikes=S.strikes.filter(q=>!q.dead);S.crates=S.crates.filter(c=>!c.got);
  if(S.left<=0&&S.mode!=='over'){
@@ -472,7 +480,7 @@ function finish(w){if(S.mode==='over')return;S.win=w;
 
 /* ---------- sound ---------- */
 let ac,last={};
-function beep(k){if(!ac||!sound||((S.mode==='demo'||S.demo)&&$('packv').hidden))return;const n=ac.currentTime;if(n-(last[k]||0)<(k==='shot'?.09:.12))return;last[k]=n;
+function beep(k){if(!ac||!sound||((S.mode==='demo'||S.demo)&&$('packv').hidden))return;const n=ac.currentTime;if(n-(last[k]||0)<(k==='shot'?.09:k==='siren'?2:k==='plane'?.6:.12))return;last[k]=n;
  const g=ac.createGain();g.connect(ac.destination);
  const tone=(ty,a,b,d,v,at=0)=>{const o=ac.createOscillator(),q=ac.createGain();o.type=ty;o.frequency.setValueAtTime(a,n+at);o.frequency.exponentialRampToValueAtTime(b,n+at+d);q.gain.setValueAtTime(v,n+at);q.gain.exponentialRampToValueAtTime(.001,n+at+d);o.connect(q).connect(g);o.start(n+at);o.stop(n+at+d)};
  const noise=(d,f,v)=>{const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length)**2;const s=ac.createBufferSource(),l=ac.createBiquadFilter();s.buffer=b;l.frequency.value=f;g.gain.value=v;s.connect(l).connect(g);s.start()};
@@ -661,7 +669,7 @@ function draw(dt){C.setTransform(sc,0,0,sc,0,0);C.drawImage(bg,0,0,W,H);
  for(const f of fx){f.t+=dt;const p=f.t/f.d;if(p>=1)continue;
   if(f.k==='puff'){f.x+=f.vx*dt;f.y+=f.vy*dt;C.globalAlpha=1-p;el(C,f.x,f.y,f.r*(1+p),f.r*(1+p),f.c);C.globalAlpha=1}
   if(f.k==='boom'){C.globalAlpha=1-p;el(C,f.x,f.y,f.r*(.5+p*.6),f.r*(.5+p*.6),'#f08a2c');el(C,f.x,f.y,f.r*.5*(1-p),f.r*.5*(1-p),'#fff3b8');C.globalAlpha=1}
-  if(f.k==='atom'){const g=Math.min(1,p*3),o=p>.6?(1-p)/.4:1,z=f.r/88,y=f.y-60*g*z;if(p<.16&&!calm){C.globalAlpha=.75*(1-p/.16);C.fillStyle='#fff';C.fillRect(0,0,W,H)}
+  if(f.k==='atom'){const g=Math.min(1,p*3),o=p>.6?(1-p)/.4:1,z=f.r/88,y=f.y-60*g*z;if(p<.16&&f.flash&&!calm){C.globalAlpha=.75*(1-p/.16);C.fillStyle='#fff';C.fillRect(0,0,W,H)}
    C.globalAlpha=(1-p)*.8;C.strokeStyle='#fff3b8';C.lineWidth=6;C.beginPath();C.ellipse(f.x,f.y,f.r*(.3+p*1.1),f.r*(.2+p*.7),0,0,7);C.stroke();C.globalAlpha=o;el(C,f.x,f.y+4,44*g*z,13*g*z,'#c9652a');rr(C,f.x-13*z,y,26*z,Math.max(1,f.y-y+4),10,'#d9772f');
    for(const[a,b,w,h]of[[-30,0,25,21],[30,0,25,21],[0,-14,36,27]])el(C,f.x+a*g*z,y+b*g*z,w*g*z,h*g*z,'#e8893a');el(C,f.x-7*z,y-20*g*z,22*g*z,13*g*z,'#f9bd62');el(C,f.x-10*z,y-24*g*z,10*g*z,6*g*z,'#ffe9a8');C.globalAlpha=1}
   if(f.k==='plus'){C.fillStyle='#e2442f';const y=f.y-p*10;C.fillRect(f.x-1,y-3.5,2,7);C.fillRect(f.x-3.5,y-1,7,2)}}
@@ -685,7 +693,7 @@ function ui(){const p=S.p[0],T=Math.max(0,Math.ceil(S.left));
 const toMap=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*W,y:(e.clientY-b.top)/b.height*H}};
 const inside=p=>p.x>=0&&p.x<=W&&p.y>=0&&p.y<=H;
 function tryPlay(p){if(!sel||S.mode!=='play'||S.pause)return;const k=sel,q=S.p[0];
- if(WEAPONS[k]){const t=q.w[ARMORY[nat[0]].indexOf(k)];if(t>0)return say(`${WEAPONS[k].name} ready in ${Math.ceil(t)} seconds`,true);if(unleash(0,k,p.x,p.y)){sel=null;ptr=null}else say(k==='raid'?'Drop them away from buildings and the river':'Place it on your side of the river',true);return}
+ if(WEAPONS[k]){const t=q.w[ARMORY[nat[0]].indexOf(k)];if(t>0)return say(`${WEAPONS[k].name} ready in ${Math.ceil(t)} seconds`,true);if(unleash(0,k,p.x,p.y)){if(!FREE_FIRE){sel=null;ptr=null}}else if(!full(0,k))say(k==='raid'?'Drop them away from buildings and the river':'Place it on your side of the river',true);return}
  if(k==='bunker'&&q.bunk>0)return say(`Next bunker in ${Math.ceil(q.bunk)} seconds`,true);
  if(k!=='bunker'&&q.en<CARDS[k].cost)return say(`You need ${Math.ceil(CARDS[k].cost-q.en)} more energy`,true);
  if(play(0,k,p.x,p.y)){sel=null;ptr=null}else say(k==='para'?'Drop them away from buildings and the river':half(0,p.y)?'Too close to a building':'Place it on your side of the river',true)}
@@ -701,16 +709,16 @@ wb.forEach((c,i)=>{c.addEventListener('pointerdown',e=>{if(S.mode!=='play'||S.pa
  c.addEventListener('pointerup',e=>{if(!drag)return;const p=toMap(e);if(drag.mv&&inside(p))tryPlay(p);drag=null});
  c.addEventListener('pointercancel',()=>{drag=null;ptr=null});
  c.addEventListener('click',e=>{if(e.detail===0&&S.mode==='play'&&!S.pause&&arm(i))sel=wkey(i)})});
-cv.addEventListener('pointerdown',e=>{ptr=toMap(e);if(!sel&&S.mode==='play'&&!S.pause){trigger=true;command(ptr.x,ptr.y)}cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointerdown',e=>{ptr=toMap(e);if(rainy(sel)&&S.mode==='play'&&!S.pause){raining=true;rainT=RAIN;unleash(0,sel,ptr.x,ptr.y)}if(!sel&&S.mode==='play'&&!S.pause){trigger=true;command(ptr.x,ptr.y)}cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{ptr=toMap(e)});
-cv.addEventListener('pointercancel',()=>{trigger=false;ptr=null});
-cv.addEventListener('pointerup',e=>{trigger=false;const p=toMap(e);if(inside(p))tryPlay(p);if(e.pointerType!=='mouse')ptr=null});
+cv.addEventListener('pointercancel',()=>{trigger=raining=false;ptr=null});
+cv.addEventListener('pointerup',e=>{trigger=false;const p=toMap(e);if(raining)raining=false;else if(inside(p))tryPlay(p);if(e.pointerType!=='mouse')ptr=null});
 cv.addEventListener('pointerleave',()=>{ptr=null});
 addEventListener('keydown',e=>{if(S.mode!=='play'||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();if('1234'.includes(k))sel=keyOf(k-1);if(k==='b')sel='bunker';if('567'.includes(k)&&!S.pause&&arm(k-5))sel=wkey(k-5);if(k==='escape')sel=null;if(k==='p')pause()});
 function setSkill(d){skill=d;try{localStorage.setItem('wf-skill',d)}catch{}document.querySelectorAll('#diff button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d))}
 $('diff').onclick=e=>{if(e.target.dataset.d)setSkill(+e.target.dataset.d)};setSkill(skill);
 function audio(){try{ac=ac||new AudioContext();ac.resume()}catch{}}
-function pause(){if(S.mode!=='play'||S.pause)return;S.pause=true;trigger=false;panel('Paused','Take a breath. The battle is waiting for you.','Keep playing',false)}
+function pause(){if(S.mode!=='play'||S.pause)return;S.pause=true;trigger=raining=false;panel('Paused','Take a breath. The battle is waiting for you.','Keep playing',false)}
 function panel(t,m,b,setup){$('ttl').textContent=t;$('msg').textContent=m;$('go').textContent=b;$('how').hidden=true;$('setup').hidden=!setup;$('rst').hidden=!setup;$('again').hidden=setup;view('box');showProgress();$('over').hidden=false}
 function showEnd(){const w=S.win===0,[a,b]=S.lost,n=x=>x===3?'the headquarters':x+(x===1?' tower':' towers');
  panel(w?'Victory!':'Defeat',a===b?`Towers were tied, so the side with less damage won.`:`You destroyed ${n(b)}. The enemy destroyed ${n(a)}.`,'Play again',true)}
@@ -725,7 +733,7 @@ function showDeck(note){const own=[...BASE,...P.cards],lock=EXTRA.length-P.cards
  $('dout').innerHTML=own.filter(k=>!deck.includes(k)).map(k=>cardHTML(k)).join('')+'<div class="card lock"><em>?</em><span>In a pack</span></div>'.repeat(lock);
  paint($('deckv'));mark();$('dinfo').textContent=note||'You hold the 4 starting cards when a battle begins. Tap two cards to swap them.'}
 const mark=()=>$('deckv').querySelectorAll('[data-c]').forEach(c=>{c.classList.toggle('sel',c.dataset.c===held);c.setAttribute('aria-pressed',c.dataset.c===held)});
-$('allw').onclick=()=>{view('armv');$('armory').innerHTML=Object.values(NATIONS).map(n=>`<section><h2><canvas data-f="${n.k}"></canvas>${n.name}</h2>${ARMORY[n.k].map(k=>`<div><canvas data-w="${k}" data-n="${n.k}"></canvas><span><strong>${WEAPONS[k].name}</strong>${WEAPONS[k].about} Recharges in ${WEAPONS[k].wait} seconds.</span></div>`).join('')}</section>`).join('');
+$('allw').onclick=()=>{view('armv');$('armory').innerHTML=Object.values(NATIONS).map(n=>`<section><h2><canvas data-f="${n.k}"></canvas>${n.name}</h2>${ARMORY[n.k].map(k=>`<div><canvas data-w="${k}" data-n="${n.k}"></canvas><span><strong>${WEAPONS[k].name}</strong>${WEAPONS[k].about}</span></div>`).join('')}</section>`).join('');
  $('armory').querySelectorAll('[data-f]').forEach(c=>flagIcon(c,c.dataset.f));$('armory').querySelectorAll('[data-w]').forEach(c=>{over=NATIONS[c.dataset.n];weaponIcon(c,c.dataset.w);over=null})};
 $('again').onclick=()=>{audio();$('over').hidden=true;sel=null;ptr=null;fresh('play');say('New battle!')};
 $('rst').onclick=()=>{const c=(n,w)=>n+' '+w+(n===1?'':'s');view('resetv');$('rinfo').textContent=`This erases your ${c(P.wins,'win')}, ${c(P.cards.length,'new card')} and all your upgrades. You can't get them back, but you will get a new starter pack.`};
