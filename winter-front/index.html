@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Winter front</title>
-<meta name="claude:search" content="A toy-soldier battle game set in a snowy World War 2 winter. The player picks one of eight countries, each with its own uniform, hat and special power, then taps cards to send troops, tanks and bunkers across two bridges against another country run by the computer, while bombers, fighters and supply planes suddenly fly over. Every ten wins earns a pack with new cards and upgrades for a deck. A real-time tower battle and card strategy game similar to Clash Royale.">
+<meta name="claude:search" content="A toy-soldier battle game set in a snowy World War 2 winter. The player picks one of eight countries, each with its own uniform, hat and special power, then taps cards to send troops, tanks and bunkers across two bridges against another country run by the computer, while bombers, fighters and supply planes suddenly fly over. A free starter pack and another every three wins give new cards and upgrades, and players choose their deck and starting hand. A real-time tower battle and card strategy game similar to Clash Royale.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@500;700&display=swap">
 <style>
@@ -56,7 +56,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .view{margin:auto;width:100%;max-width:460px;text-align:center}.view h1{font-size:clamp(34px,10vw,48px)}.view h2{font-size:18px;text-align:left;margin:12px 0 6px}.view p{margin:6px 0;min-height:44px}
 #prog{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--g);border-radius:8px;padding:8px 8px 8px 12px;text-align:left;font-size:14px;line-height:1.2}
 #prog button{padding:0 12px;background:var(--snow);color:#1e2819;font-size:15px}#prog #openp{background:#f0c94a}
-#pips{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:6px}#pips i{height:9px;border-radius:2px;background:var(--gd)}#pips i.on{background:#f0c94a}
+#pips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:6px}#pips i{height:9px;border-radius:2px;background:var(--gd)}#pips i.on{background:#f0c94a}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.grid .card,#got .card{height:104px;width:100%}
 .lock{background:var(--g)!important;color:var(--snow)!important;align-content:center!important;cursor:default}.lock em{font:400 34px "Saira Stencil One",Impact,sans-serif}
 .st{position:absolute;top:6px;right:5px;display:flex;gap:2px}.st i{width:6px;height:6px;border-radius:50%;background:var(--red)}
@@ -108,7 +108,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <li><canvas data-k="plane"></canvas><span>Aircraft can show up at any moment. When the siren sounds, watch the marked lane.</span></li>
  </ul>
 </div>
-<div id="deckv" class="view" hidden><h1>My cards</h1><p id="dinfo" role="status"></p><h2>In your deck</h2><div class="grid" id="din"></div><h2>Not in your deck</h2><div class="grid" id="dout"></div><button class="big" id="ddone">Done</button></div>
+<div id="deckv" class="view" hidden><h1>My cards</h1><p id="dinfo" role="status"></p><h2>Starting cards</h2><div class="grid" id="dst"></div><h2>Rest of your deck</h2><div class="grid" id="din"></div><h2>Not in your deck</h2><div class="grid" id="dout"></div><button class="big" id="ddone">Done</button></div>
 <div id="packv" class="view" hidden><h1 id="ph">Supply pack</h1><p id="pinfo" role="status"></p><button id="crate" aria-label="Open the crate"><canvas></canvas></button><div id="got"></div><button class="big" id="pdone" hidden>Collect</button></div>
 </div>
 <script>
@@ -137,7 +137,7 @@ const CARDS={
 };
 const ABOUT={rifle:'Three soldiers who can also shoot planes.',tank:'Slow and tough, with a big gun.',bazooka:'Best against tanks, bunkers and towers.',mg:'Mows down groups of soldiers.',flak:'Best at shooting down planes.',medic:'Heals the troops around it.',jeep:'Races straight for buildings.',barrage:'Drops shells anywhere on the map.',
  ski:'Quick soldiers who glide over the snow.',sniper:'One huge shot from very far away.',moto:'Two fast bikes that chase down soldiers.',snowman:'A silly decoy. Enemies stop to shoot it.',para:'Three soldiers who land almost anywhere.',rockets:'Long range rockets that hit whole groups.',airraid:'Calls your own bomber down a lane.',heavy:'The toughest thing on the battlefield.'};
-const WINS_PER_PACK=10, CARDS_PER_PACK=3, NEW_PER_PACK=2, MAX_STARS=5, STAR_POWER=.05;
+const WINS_PER_PACK=3, STARTER_PACKS=1, CARDS_PER_PACK=3, NEW_PER_PACK=2, MAX_STARS=5, STAR_POWER=.05;
 const BUILD={
  bunker:{hp:380,dmg:10,rate:.5,range:78,r:14,air:1},
  tower:{hp:1100,dmg:26,rate:.8,range:102,r:18,air:1},
@@ -152,7 +152,7 @@ const PLANES={
    bunk = extra seconds it waits before each bunker. Bigger numbers make the game harder. */
 const SKILL=[{en:.45,dmg:.6,think:3.2,bunk:12},{en:.75,dmg:.75,think:1.7,bunk:6},{en:.9,dmg:.7,think:.8,bunk:3},{en:1.15,dmg:1,think:.8,bunk:.5}];
 const FAIR={en:1,dmg:1,think:1.7,bunk:3};
-/* After you open this many packs, the computer starts using new cards too: one for each pack, up to the maximum. */
+/* After you open this many packs (not counting the starter pack), the computer starts using new cards too: one for each pack, up to the maximum. */
 const FOE_NEW_AFTER=2, FOE_NEW_MAX=6;
 /* POWERS: every country has one. 1.1 means 10% more. */
 const POWER={usa:1.6,uk:1.27,ussr:1.3,france:.6,poland:1.8,germany:1.25,italy:1.15,japan:1.13};
@@ -203,7 +203,7 @@ async function connect(){try{const use=window.claude?.use;if(!use)return;const[d
   P=m;try{localStorage.setItem('wf-progress',JSON.stringify(P))}catch{}
   if(first){first=false;cloud=doc;if(!same&&(P.wins||P.opened))push()}
   if($('deckv').hidden)showProgress()},()=>{})}catch{}}
-const packs=()=>Math.max(0,Math.floor(P.wins/WINS_PER_PACK)-P.opened);
+const packs=()=>Math.max(0,STARTER_PACKS+Math.floor(P.wins/WINS_PER_PACK)-P.opened);
 function openPack(){if(!packs())return[];const got=[],add=shuf(EXTRA.filter(k=>!P.cards.includes(k))).slice(0,NEW_PER_PACK);
  for(const k of add){P.cards.push(k);got.push({k,fresh:1})}
  while(got.length<CARDS_PER_PACK){const c=[...BASE,...P.cards].filter(k=>(P.stars[k]||0)<MAX_STARS&&k!=='snowman'&&!got.some(g=>g.k===k));if(!c.length)break;const k=pick(c);P.stars[k]=(P.stars[k]||0)+1;got.push({k})}
@@ -212,7 +212,7 @@ function openPack(){if(!packs())return[];const got=[],add=shuf(EXTRA.filter(k=>!
 function fresh(mode){
  S={mode,t:0,left:GAME_TIME,ot:false,id:1,e:[],shots:[],strikes:[],crates:[],lost:[0,0],pause:false,
   up:mode==='play'?{...P.stars}:{},
-  p:[0,1].map(s=>{const d=shuf(mode!=='play'?BASE:s?foeDeck():P.deck);return{en:5*pw(s,'usa'),hand:d.slice(0,4),next:d.slice(4),bunk:4,think:2}}),
+  p:[0,1].map(s=>{const d=mode!=='play'?shuf(BASE):s?shuf(foeDeck()):[...P.deck.slice(0,4),...shuf(P.deck.slice(4))];return{en:5*pw(s,'usa'),hand:d.slice(0,4),next:d.slice(4),bunk:4,think:2}}),
   air:{next:rnd(12,18),bag:[],inc:null}};
  for(const s of[0,1]){const y=v=>s?H-v:v;
   add('tower',s,BR[0],y(434));add('tower',s,BR[1],y(434));add('hq',s,W/2,y(482))}
@@ -220,7 +220,7 @@ function fresh(mode){
 const pw=(s,k)=>s>=0&&nat[s]===k?POWER[k]:1,isTank=k=>k==='tank'||k==='heavy',isFoot=k=>CARDS[k]&&!CARDS[k].spell&&!CARDS[k].armor&&!CARDS[k].build;
 const tough=(s,k)=>PLANES[k]?pw(s,'poland'):BUILD[k]?pw(s,'uk'):isTank(k)?pw(s,'ussr'):isFoot(k)?pw(s,'japan'):1;
 const reach=e=>DEF[e.k].range*(isTank(e.k)?pw(e.s,'germany'):1);
-function foeDeck(){const n=P.opened<FOE_NEW_AFTER?0:Math.min(FOE_NEW_MAX,P.opened);return[...shuf(BASE).slice(n),...shuf(EXTRA).slice(0,n)]}
+function foeDeck(){const won=P.opened-STARTER_PACKS,n=won<FOE_NEW_AFTER?0:Math.min(FOE_NEW_MAX,won);return[...shuf(BASE).slice(n),...shuf(EXTRA).slice(0,n)]}
 const boost=(s,k)=>1+STAR_POWER*(s===0&&S.up?S.up[k]||0:0);
 function add(k,s,x,y){const d=DEF[k],up=boost(s,k),e={id:S.id++,k,s,x,y,up:up*(PLANES[k]?pw(s,'poland'):1),hp:d.hp*up*tough(s,k),max:d.hp*up*tough(s,k),cd:rnd(.2,.6),a:s?Math.PI/2:-Math.PI/2,
  type:PLANES[k]?'air':BUILD[k]||d.build?'build':'troop',lane:x<W/2?0:1,tg:0,look:0,born:S.t,flash:0};S.e.push(e);return e}
@@ -552,22 +552,27 @@ function showEnd(){const w=S.win===0,[a,b]=S.lost,n=x=>x===3?'the headquarters':
  panel(w?'Victory!':'Defeat',a===b?`Towers were tied, so the side with less damage won.`:`You destroyed ${n(b)}. The enemy destroyed ${n(a)}.`,'Play again',true)}
 const view=v=>{for(const i of['box','deckv','packv'])$(i).hidden=i!==v;$('over').scrollTop=0};
 function showProgress(){const n=packs(),w=P.wins%WINS_PER_PACK,left=WINS_PER_PACK-w;$('openp').hidden=!n;$('openp').textContent=n>1?`Open pack (${n})`:'Open pack';
- $('pt').textContent=n?'You earned a pack!':`${left} more win${left===1?'':'s'} for a pack`;$('pips').innerHTML=Array.from({length:10},(_,i)=>`<i class="${n||i<w/WINS_PER_PACK*10?'on':''}"></i>`).join('')}
+ $('pt').textContent=n?(P.opened?'You earned a pack!':'Your free starter pack is here!'):`${left} more win${left===1?'':'s'} for a pack`;$('pips').innerHTML=Array.from({length:WINS_PER_PACK},(_,i)=>`<i class="${n||i<w?'on':''}"></i>`).join('')}
 const cardHTML=(k,tag='button')=>`<${tag} class="card" data-c="${k}"><b>${CARDS[k].cost}</b><span class="st">${'<i></i>'.repeat(P.stars[k]||0)}</span><canvas></canvas><span>${CARDS[k].name}</span></${tag}>`;
 const paint=g=>g.querySelectorAll('.card[data-c]').forEach(c=>icon(c.querySelector('canvas'),c.dataset.c));
-let deck=[];
-function showDeck(note){const own=[...BASE,...P.cards],lock=EXTRA.length-P.cards.length;$('din').innerHTML=deck.map(k=>cardHTML(k)).join('');
+let deck=[],held=null;
+function showDeck(note){const own=[...BASE,...P.cards],lock=EXTRA.length-P.cards.length;
+ $('dst').innerHTML=deck.slice(0,4).map(k=>cardHTML(k)).join('');$('din').innerHTML=deck.slice(4).map(k=>cardHTML(k)).join('');
  $('dout').innerHTML=own.filter(k=>!deck.includes(k)).map(k=>cardHTML(k)).join('')+'<div class="card lock"><em>?</em><span>In a pack</span></div>'.repeat(lock);
- paint($('deckv'));$('dinfo').textContent=note||'Tap a card to move it in or out. Red dots show how many times it was upgraded.';$('ddone').disabled=deck.length!==8;$('ddone').textContent=deck.length===8?'Done':`Pick ${8-deck.length} more`}
-$('mydeck').onclick=()=>{deck=[...P.deck];view('deckv');showDeck()};
-$('deckv').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const k=c.dataset.c,t=CARDS[k].name+': '+ABOUT[k];
- if(deck.includes(k))deck=deck.filter(x=>x!==k);else if(deck.length<8)deck.push(k);else return showDeck(t+' Take a card out of your deck first.');showDeck(t)});
-$('ddone').onclick=()=>{P.deck=[...deck];save();view('box');showProgress()};
-$('openp').onclick=()=>{audio();if(!packs())return;view('packv');$('ph').textContent='Supply pack';$('pinfo').textContent='Tap the crate to open it.';$('crate').hidden=false;$('pdone').hidden=true;$('got').innerHTML='';
+ paint($('deckv'));mark();$('dinfo').textContent=note||'You hold the 4 starting cards when a battle begins. Tap two cards to swap them.'}
+const mark=()=>$('deckv').querySelectorAll('[data-c]').forEach(c=>{c.classList.toggle('sel',c.dataset.c===held);c.setAttribute('aria-pressed',c.dataset.c===held)});
+$('mydeck').onclick=()=>{deck=[...P.deck];held=null;view('deckv');showDeck()};
+$('deckv').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const k=c.dataset.c;
+ if(held===k)held=null;
+ else if(held&&(deck.includes(k)||deck.includes(held))){const a=held,i=deck.indexOf(a),j=deck.indexOf(k);if(i>=0)deck[i]=k;if(j>=0)deck[j]=a;held=null;P.deck=[...deck];save();showDeck(`Swapped ${CARDS[a].name} and ${CARDS[k].name}.`);$('deckv').querySelector(`[data-c="${k}"]`).focus({preventScroll:true});return}
+ else held=k;
+ mark();$('dinfo').textContent=held?`${CARDS[k].name}: ${ABOUT[k]} Now tap a card to swap it with.`:'Tap two cards to swap them.'});
+$('ddone').onclick=()=>{view('box');showProgress()};
+$('openp').onclick=()=>{audio();if(!packs())return;view('packv');$('ph').textContent=P.opened?'Supply pack':'Starter pack';$('pinfo').textContent='Tap the crate to open it.';$('crate').hidden=false;$('pdone').hidden=true;$('got').innerHTML='';
  const c=$('crate').firstChild,x=c.getContext('2d');c.width=720;c.height=630;x.scale(3,3);el(x,126,184,92,16,'#0005');rr(x,30,70,180,112,6,'#7b5428');for(let i=0;i<4;i++)rr(x,34,74+i*27,172,24,3,i%2?'#a9763c':'#b98548');
  for(const X of[30,190])rr(x,X,68,20,116,3,'#5a3c1c');rr(x,22,46,196,30,5,'#5a3c1c');rr(x,22,46,196,22,5,'#c6935a');rr(x,22,40,196,14,7,'#fff');rr(x,102,60,36,30,4,'#3a4146');el(x,120,74,5,5,'#f0c94a');x.save();x.translate(98,108);x.fillStyle='#fff';x.fillRect(-2,-2,48,34);flagArt(x,nat[0],44,30);x.restore()};
 $('crate').onclick=()=>{const g=openPack();beep('boom');beep('win');$('crate').hidden=true;$('pdone').hidden=false;
- $('pinfo').textContent=g.some(o=>o.fresh)?'New cards! Put them in your deck from My cards.':g.length?'Your cards got stronger!':'You have found and upgraded everything!';
+ $('pinfo').textContent=g.some(o=>o.fresh)?'New cards! Tap My cards to use them.':g.length?'Your cards got stronger!':'You have found and upgraded everything!';
  $('got').innerHTML=g.map((o,i)=>`<div style="animation-delay:${i*.35}s">${cardHTML(o.k,'div')}<p><strong>${o.fresh?'New card!':'Upgrade! 5% stronger'}</strong>${ABOUT[o.k]}</p></div>`).join('');paint($('got'))};
 $('pdone').onclick=()=>{view('box');showProgress()};
 $('go').onclick=()=>{audio();$('over').hidden=true;if(S.pause)S.pause=false;else fresh('play')};
