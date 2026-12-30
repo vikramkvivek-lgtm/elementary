@@ -1,0 +1,2998 @@
+{
+ "note": "60 steps each on CPU, 32 tries per step. shared=true marks the 59 questions tested in every run and never about customers with no orders.",
+ "runs": [
+  {
+   "name": "Original setup, run 1",
+   "questions": [
+    {
+     "question": "How many customers live in Oslo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) as num_customers from customers where city = 'Oslo'",
+     "shared": true
+    },
+    {
+     "question": "How many customers live in Tokyo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) as num_customers from customers where city = 'Tokyo'",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 32.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'games' AND price > 32",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'books' AND price > 14",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the music category that cost more than 47.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'music' AND price > 47",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 23.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'food' AND price > 23",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 11.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'games' AND price > 11",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'food' AND price > 14",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the toys category that cost more than 38.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'toys' AND price > 38",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 20.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'books' AND price > 20",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of books products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT sum(quantity) as total_ordered from orders as o join products as p on o.product_id = p.id where p.category = 'books'",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of toys products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT sum(quantity) as total_ordered from orders as o join products as p on o.product_id = p.id where p.category = 'toys'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Lima?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) as order_count from orders as o join customers as c on o.customer_id = c.id where c.city = 'Lima'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Delhi?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) as order_count from orders as o join customers as c on o.customer_id = c.id where c.city = 'Delhi'",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Tokyo?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT sum(price * quantity) as total_revenue from orders as o join products as p on o.product_id = p.id join customers as c on o.customer_id = c.id where c.city = 'Tokyo'",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Quito?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT sum(price * quantity) as total_revenue from orders as o join products as p on o.product_id = p.id join customers as c on o.customer_id = c.id where c.city = 'Quito'",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 6 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders GROUP BY customer_id HAVING count(*) > 6)",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 4 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders GROUP BY customer_id HAVING count(*) > 4)",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 7. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT city, count(*) as order_count\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere customers.city is not null and orders.quantity >= 7\ngroup by city",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 6. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT city, count(*) as order_count\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere customers.city is not null and orders.quantity >= 6\ngroup by city",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 12 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) as order_count from orders where order_date LIKE '2024-12%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 01 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) as order_count from orders where order_date LIKE '2024-01%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 05 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) as order_count from orders where order_date LIKE '2024-05%'",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 11 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price\nFROM products\nORDER BY price DESC, name ASC, name ASC LIMIT 11",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 5 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price\nFROM products\nORDER BY price DESC, name ASC, name ASC LIMIT 5",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 7 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price\nFROM products\nORDER BY price DESC, name ASC, name ASC LIMIT 7",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the toys category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders JOIN products ON orders.product_id = products.id WHERE products.category = 'toys')",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the food category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders JOIN products on orders.product_id = products.id WHERE products.category = 'food')",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of tools products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name\nFROM products\nWHERE price > (\n  SELECT avg(price) as avg_price\n  FROM products\n  WHERE category = 'tools'\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of books products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name\nFROM products\nWHERE price > (\n  SELECT avg(price) as avg_price\n  FROM products\n  WHERE category = 'books'\n)",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-02-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT customer_id) as order_count\nFROM orders\nWHERE order_date >= '2024-02-01'",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-06-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT customer_id) as order_count\nFROM orders\nWHERE order_date >= '2024-06-01'",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-05-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT customer_id) as order_count\nFROM orders\nWHERE order_date >= '2024-05-01'",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-07-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT customer_id) as order_count\nFROM orders\nWHERE order_date >= '2024-07-01'",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers in Tokyo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Lima who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Cairo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Oslo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Delhi who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Rome who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Quito who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "What is the average quantity per order for toys products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) as average_quantity_per_order\nFROM orders\nJOIN products on orders.product_id = products.id\nwhere products.category = 'toys'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for books products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) as average_quantity_per_order\nFROM orders\nJOIN products on orders.product_id = products.id\nwhere products.category = 'books'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for games products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) as average_quantity_per_order\nFROM orders\nJOIN products on orders.product_id = products.id\nwhere products.category = 'games'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for food products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) as average_quantity_per_order\nFROM orders\nJOIN products on orders.product_id = products.id\nwhere products.category = 'food'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for tools products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) as average_quantity_per_order\nFROM orders\nJOIN products on orders.product_id = products.id\nwhere products.category = 'tools'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for music products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) as average_quantity_per_order\nFROM orders\nJOIN products on orders.product_id = products.id\nwhere products.category = 'music'",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-01-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-01-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-02-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-02-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-03-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-03-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-04-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-04-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-05-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-05-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-06-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-06-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-07-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-07-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-08-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-08-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-09-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-09-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-10-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-10-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-11-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-11-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-12-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) as total_revenue\nFROM orders\nJOIN products on orders.product_id = products.id\njoin customers on orders.customer_id = customers.id\nwhere orders.order_date >= '2024-12-01'\ngroup by category",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 2 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name\nFROM products\nWHERE id IN (\n  SELECT product_id\n  FROM orders\n  GROUP BY product_id\n  HAVING count(*) < 2\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 3 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name\nFROM products\nWHERE id IN (\n  SELECT product_id\n  FROM orders\n  GROUP BY product_id\n  HAVING count(*) < 3\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 4 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name\nFROM products\nWHERE id IN (\n  SELECT product_id\n  FROM orders\n  GROUP BY product_id\n  HAVING count(*) < 4\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 5 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name\nFROM products\nWHERE id IN (\n  SELECT product_id\n  FROM orders\n  GROUP BY product_id\n  HAVING count(*) < 5\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 6 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name\nFROM products\nWHERE id IN (\n  SELECT product_id\n  FROM orders\n  GROUP BY product_id\n  HAVING count(*) < 6\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 7 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name\nFROM products\nWHERE id IN (\n  SELECT product_id\n  FROM orders\n  GROUP BY product_id\n  HAVING count(*) < 7\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 8 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name\nFROM products\nWHERE id IN (\n  SELECT product_id\n  FROM orders\n  GROUP BY product_id\n  HAVING count(*) < 8\n)",
+     "shared": true
+    }
+   ]
+  },
+  {
+   "name": "Original setup, run 2",
+   "questions": [
+    {
+     "question": "How many customers live in Oslo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*)\nFROM customers\nwhere city = 'Oslo';",
+     "shared": true
+    },
+    {
+     "question": "How many customers live in Tokyo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*)\nFROM customers\nwhere city = 'Tokyo';",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 32.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere category = 'games' \nand price > 32;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere category = 'books' \nand price > 14;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the music category that cost more than 47.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere category = 'music' \nand price > 47;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 23.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere category = 'food' \nand price > 23;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 11.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere category = 'games' \nand price > 11;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere category = 'food' \nand price > 14;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the toys category that cost more than 38.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere category = 'toys' \nand price > 38;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 20.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere category = 'books' \nand price > 20;",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of books products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT sum(o.quantity)\nFROM orders o\nJOIN products p on o.product_id = p.id\nwhere p.category = 'books';",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of toys products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT sum(o.quantity)\nFROM orders o\nJOIN products p on o.product_id = p.id\nwhere p.category = 'toys';",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Lima?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*)\nFROM orders\nwhere customer_id in (\n    SELECT id\n    FROM customers\n    where city = 'Lima'\n)",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Delhi?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*)\nFROM orders\nwhere customer_id in (\n    SELECT id\n    FROM customers\n    where city = 'Delhi'\n)",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Tokyo?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT sum(p.price * o.quantity)\nFROM customers c\nJOIN orders o on c.id = o.customer_id\njoin products p on o.product_id = p.id\nwhere c.city = 'Tokyo';",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Quito?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT sum(p.price * o.quantity)\nFROM customers c\nJOIN orders o on c.id = o.customer_id\njoin products p on o.product_id = p.id\nwhere c.city = 'Quito';",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 6 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM customers \nwhere id in \n( SELECT customer_id \n       FROM orders \n       group by customer_id \n       having count(*) > 6 \n   )",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 4 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM customers \nwhere id in \n( SELECT customer_id \n       FROM orders \n       group by customer_id \n       having count(*) > 4 \n   )",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 7. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT t1.city, count(*)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.quantity >= 7\ngroup by t1.city;",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 6. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT t1.city, count(*)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.quantity >= 6\ngroup by t1.city;",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 12 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT count(*)\nFROM orders\nwhere order_date LIKE '2024-12%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 01 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT count(*)\nFROM orders\nwhere order_date LIKE '2024-01%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 05 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT count(*)\nFROM orders\nwhere order_date LIKE '2024-05%'",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 11 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price\nFROM products\nORDER BY price DESC, name ASC\nLIMIT 11;",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 5 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price\nFROM products\nORDER BY price DESC, name ASC\nLIMIT 5;",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 7 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price\nFROM products\nORDER BY price DESC, name ASC\nLIMIT 7;",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the toys category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT DISTINCT t1.name\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t3.category = 'toys';",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the food category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT DISTINCT t1.name\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t3.category = 'food';",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of tools products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere price > (SELECT avg(price) \n                  FROM products \n                  where category = 'tools')",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of books products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name \nFROM products \nwhere price > (SELECT avg(price) \n                  FROM products \n                  where category = 'books')",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-02-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT t1.name)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere order_date >= '2024-02-01';",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-06-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT t1.name)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere order_date >= '2024-06-01';",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-05-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT t1.name)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere order_date >= '2024-05-01';",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-07-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT t1.name)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere order_date >= '2024-07-01';",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers in Tokyo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM customers \nwhere id not in \n(SELECT customer_id \n       FROM orders \n       group by customer_id \n       having count(*) = 0)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Lima who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM customers \nwhere id not in \n(SELECT customer_id \n       FROM orders \n       group by customer_id \n       having count(*) = 0)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Cairo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM customers \nwhere id not in \n(SELECT customer_id \n       FROM orders \n       group by customer_id \n       having count(*) = 0)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Oslo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM customers \nwhere id not in \n(SELECT customer_id \n       FROM orders \n       group by customer_id \n       having count(*) = 0)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Delhi who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM customers \nwhere id not in \n(SELECT customer_id \n       FROM orders \n       group by customer_id \n       having count(*) = 0)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Rome who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM customers \nwhere id not in \n(SELECT customer_id \n       FROM orders \n       group by customer_id \n       having count(*) = 0)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Quito who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM customers \nwhere id not in \n(SELECT customer_id \n       FROM orders \n       group by customer_id \n       having count(*) = 0)",
+     "shared": false
+    },
+    {
+     "question": "What is the average quantity per order for toys products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(o.quantity)\nFROM orders o\nJOIN products p on o.product_id = p.id\nWHERE p.category = 'toys';",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for books products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(o.quantity)\nFROM orders o\nJOIN products p on o.product_id = p.id\nWHERE p.category = 'books';",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for games products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(o.quantity)\nFROM orders o\nJOIN products p on o.product_id = p.id\nWHERE p.category = 'games';",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for food products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(o.quantity)\nFROM orders o\nJOIN products p on o.product_id = p.id\nWHERE p.category = 'food';",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for tools products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(o.quantity)\nFROM orders o\nJOIN products p on o.product_id = p.id\nWHERE p.category = 'tools';",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for music products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(o.quantity)\nFROM orders o\nJOIN products p on o.product_id = p.id\nWHERE p.category = 'music';",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-01-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-01-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-02-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-02-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-03-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-03-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-04-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-04-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-05-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-05-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-06-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-06-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-07-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-07-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-08-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-08-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-09-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-09-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-10-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-10-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-11-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-11-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-12-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT t1.category, sum(t2.price * t3.quantity)\nFROM customers t1\nJOIN orders t2 on t1.id = t2.customer_id\njoin products t3 on t2.product_id = t3.id\nwhere t2.order_date >= '2024-12-01'\ngroup by t1.category;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 2 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM products \nWHERE id NOT IN (\n    SELECT o.product_id \n    FROM orders o \n    GROUP BY o.product_id \n    HAVING count(*) < 2\n) \nORDER BY price ASC;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 3 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM products \nWHERE id NOT IN (\n    SELECT o.product_id \n    FROM orders o \n    GROUP BY o.product_id \n    HAVING count(*) < 3\n) \nORDER BY price ASC;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 4 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM products \nWHERE id NOT IN (\n    SELECT o.product_id \n    FROM orders o \n    GROUP BY o.product_id \n    HAVING count(*) < 4\n) \nORDER BY price ASC;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 5 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM products \nWHERE id NOT IN (\n    SELECT o.product_id \n    FROM orders o \n    GROUP BY o.product_id \n    HAVING count(*) < 5\n) \nORDER BY price ASC;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 6 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM products \nwhere id not in (\n    SELECT o.product_id \n    FROM orders o \n    GROUP BY o.product_id \n    HAVING count(*) < 6\n) \nand id in (\n    SELECT o.product_id \n    FROM orders o \n    GROUP BY o.product_id \n    HAVING count(*) >= 6\n);",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 7 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM products \nWHERE id NOT IN (\n    SELECT o.product_id \n    FROM orders o \n    GROUP BY o.product_id \n    HAVING count(*) < 7\n) \nORDER BY price ASC;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 8 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name \nFROM products \nwhere id not in (\n    SELECT o.product_id \n    FROM orders o \n    GROUP BY o.product_id \n    HAVING count(*) < 8\n) \nand id in (\n    SELECT o.product_id \n    FROM orders o \n    group by o.product_id \n    having count(*) >= 8\n);",
+     "shared": true
+    }
+   ]
+  },
+  {
+   "name": "Extra type, run 1",
+   "questions": [
+    {
+     "question": "How many customers live in Oslo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Oslo';",
+     "shared": true
+    },
+    {
+     "question": "How many customers live in Tokyo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Tokyo';",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 32.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'games' AND price > 32",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'books' AND price > 14",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the music category that cost more than 47.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'music' AND price > 47",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 23.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'food' AND price > 23",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 11.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'games' AND price > 11",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'food' AND price > 14",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the toys category that cost more than 38.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'toys' AND price > 38",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 20.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'books' AND price > 20",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of books products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT SUM(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'books');",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of toys products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT SUM(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'toys');",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Lima?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(id) FROM orders WHERE customer_id IN (SELECT id FROM customers WHERE city = 'Lima');",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Delhi?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(id) FROM orders WHERE customer_id IN (SELECT id FROM customers WHERE city = 'Delhi');",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Tokyo?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT SUM(price * quantity) FROM customers WHERE city = 'Tokyo';",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Quito?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT SUM(price * quantity) FROM customers WHERE city = 'Quito';",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 6 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE quantity > 6);",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 4 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE quantity > 4);",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 7. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT city, COUNT(*) FROM orders WHERE product_id IN (SELECT id FROM products WHERE price >= 7) GROUP BY city HAVING COUNT(*) >= 7",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 6. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT city, COUNT(*) FROM orders WHERE product_id IN (SELECT id FROM products WHERE price >= 6) GROUP BY city HAVING COUNT(*) >= 1",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 12 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(id) FROM orders WHERE order_date LIKE '%2024-12%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 01 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(id) FROM orders WHERE order_date LIKE '%2024-01%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 05 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(id) FROM orders WHERE order_date LIKE '%2024-05%'",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 11 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price FROM products ORDER BY price DESC, name ASC LIMIT 11",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 5 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price FROM products ORDER BY price DESC, name ASC LIMIT 5",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 7 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price FROM products ORDER BY price DESC, name ASC LIMIT 7",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the toys category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT DISTINCT name FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'toys'));",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the food category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT DISTINCT name FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'food'));",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of tools products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE price > (SELECT AVG(price) FROM products WHERE category = 'tools');",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of books products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE price > (SELECT AVG(price) FROM products WHERE category = 'books');",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-02-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE order_date >= '2024-02-01');",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-06-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE order_date >= '2024-06-01');",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-05-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE order_date >= '2024-05-01');",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-07-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE order_date >= '2024-07-01');",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers in Cairo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers WHERE city = 'Cairo' AND id NOT IN (SELECT customer_id FROM orders);",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Oslo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers WHERE city = 'Oslo' AND id NOT IN (SELECT customer_id FROM orders);",
+     "shared": false
+    },
+    {
+     "question": "What is the average quantity per order for toys products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'toys');",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for books products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'books');",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for games products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'games');",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for food products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'food');",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for tools products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'tools');",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for music products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'music');",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-01-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-01-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-02-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-02-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-03-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-03-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-04-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-04-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-05-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-05-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-06-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-06-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-07-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-07-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-08-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-08-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-09-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-09-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-10-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-10-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-11-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-11-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-12-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, SUM(price * quantity) FROM orders WHERE order_date >= '2024-12-01' GROUP BY category;",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 2 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE quantity < 2) AND id NOT IN (SELECT product_id FROM orders);",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 3 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE quantity < 3) AND id NOT IN (SELECT product_id FROM orders);",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 4 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE quantity < 4) AND id NOT IN (SELECT product_id FROM orders);",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 5 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE quantity < 5) AND id NOT IN (SELECT product_id FROM orders);",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 6 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE quantity < 6) AND id NOT IN (SELECT product_id FROM orders);",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 7 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE quantity < 7) AND id NOT IN (SELECT product_id FROM orders);",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 8 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE quantity < 8) AND id NOT IN (SELECT product_id FROM orders);",
+     "shared": true
+    }
+   ],
+   "never_placed_an_order": [
+    {
+     "question": "List the names of customers in Tokyo who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers WHERE city = 'Tokyo' AND id NOT IN (SELECT customer_id FROM orders);",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Lima who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers WHERE city = 'Lima' AND id NOT IN (SELECT customer_id FROM orders);",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Cairo who never placed an order.",
+     "practiced": false,
+     "sql": "SELECT name FROM customers WHERE city = 'Cairo' AND id NOT IN (SELECT customer_id FROM orders);",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Oslo who never placed an order.",
+     "practiced": false,
+     "sql": "SELECT name FROM customers WHERE city = 'Oslo' AND id NOT IN (SELECT customer_id FROM orders);",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Delhi who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers WHERE city = 'Delhi' AND id NOT IN (SELECT customer_id FROM orders);",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Rome who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers WHERE city = 'Rome' AND id NOT IN (SELECT customer_id FROM orders);",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Quito who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers WHERE city = 'Quito' AND id NOT IN (SELECT customer_id FROM orders);",
+     "ok": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Extra type, run 2",
+   "questions": [
+    {
+     "question": "How many customers live in Oslo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) FROM customers WHERE city = 'Oslo'",
+     "shared": true
+    },
+    {
+     "question": "How many customers live in Tokyo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) FROM customers WHERE city = 'Tokyo'",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 32.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'games' AND price > 32",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'books' AND price > 14",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the music category that cost more than 47.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'music' AND price > 47",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 23.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'food' AND price > 23",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 11.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'games' AND price > 11",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'food' AND price > 14",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the toys category that cost more than 38.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'toys' AND price > 38",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 20.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'books' AND price > 20",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of books products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT sum(quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nWHERE T2.category = 'books'",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of toys products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT sum(quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nWHERE T2.category = 'toys'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Lima?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) FROM orders AS T1\nJOIN customers AS T2 ON T1.customer_id = T2.id\nWHERE T2.city = 'Lima'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Delhi?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) FROM orders AS T1\nJOIN customers AS T2 ON T1.customer_id = T2.id\nWHERE T2.city = 'Delhi'",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Tokyo?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT sum(price * quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nJOIN customers AS T3 ON T1.customer_id = T3.id\nWHERE T3.city = 'Tokyo'",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Quito?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT sum(price * quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nJOIN customers AS T3 ON T1.customer_id = T3.id\nWHERE T3.city = 'Quito'",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 6 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id IN (\n    SELECT customer_id FROM orders\n    WHERE quantity > 6\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 4 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id IN (\n    SELECT customer_id FROM orders\n    WHERE quantity > 4\n)",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 7. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT city, COUNT(*) FROM orders\nJOIN customers ON orders.customer_id = customers.id\nWHERE orders.quantity >= 7\nGROUP BY customers.city",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 6. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT city, COUNT(*) FROM orders\nJOIN customers ON orders.customer_id = customers.id\nWHERE orders.quantity >= 6\nGROUP BY customers.city",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 12 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) FROM orders\nWHERE order_date LIKE '2024-12%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 01 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) FROM orders\nWHERE order_date LIKE '2024-01%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 05 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT count(*) FROM orders\nWHERE order_date LIKE '2024-05%'",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 11 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name, price FROM products\nORDER BY price DESC, name ASC, A",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 5 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name, price FROM products\nORDER BY price DESC, name ASC, A",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 7 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name, price FROM products\nORDER BY price DESC, name ASC, A",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the toys category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT distinct name FROM customers AS T1\nJOIN orders AS T2 ON T1.id = T2.customer_id\nWHERE T2.product_id IN (\n    SELECT id\n    FROM products\n    WHERE category = 'toys'\n)",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the food category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT distinct name FROM customers AS T1\nJOIN orders AS T2 ON T1.id = T2.customer_id\nWHERE T2.product_id IN (\n    SELECT id\n    FROM products\n    WHERE category = 'food'\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of tools products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE price > (SELECT avg(price) FROM products WHERE category = 'tools')",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of books products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE price > (SELECT avg(price) FROM products WHERE category = 'books')",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-02-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT customer_id) FROM orders\nWHERE order_date > '2024-02-01'",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-06-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT customer_id) FROM orders\nWHERE order_date > '2024-06-01'",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-05-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT customer_id) FROM orders\nWHERE order_date > '2024-05-01'",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-07-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT count(DISTINCT customer_id) FROM orders\nWHERE order_date > '2024-07-01'",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers in Cairo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers\nWHERE city = 'Cairo' AND id NOT IN (\n    SELECT customer_id FROM orders\n)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Oslo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers\nWHERE city = 'Oslo' AND id NOT IN (\n    SELECT customer_id FROM orders\n)",
+     "shared": false
+    },
+    {
+     "question": "What is the average quantity per order for toys products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nWHERE T2.category = 'toys'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for books products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nWHERE T2.category = 'books'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for games products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nWHERE T2.category = 'games'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for food products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nWHERE T2.category = 'food'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for tools products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nWHERE T2.category = 'tools'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for music products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT avg(quantity) FROM orders AS T1\nJOIN products AS T2 ON T1.product_id = T2.id\nWHERE T2.category = 'music'",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-01-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-01-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-02-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-02-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-03-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-03-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-04-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-04-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-05-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-05-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-06-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-06-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-07-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-07-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-08-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-08-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-09-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-09-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-10-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-10-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-11-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-11-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-12-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT category, sum(price * quantity) FROM orders\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_date > '2024-12-01'\nGROUP BY products.category",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 2 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT count(*) FROM products\nWHERE id IN (\n    SELECT product_id\n    FROM orders\n    WHERE quantity < 2\n) AND id IN (\n    SELECT product_id\n    FROM orders\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 3 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT count(*) ,  name FROM products\nWHERE id IN (\n    SELECT product_id\n    FROM orders\n    WHERE quantity < 3\n) AND id IN (\n    SELECT product_id\n    FROM orders\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 4 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT count(*) FROM products\nWHERE id IN (\n    SELECT product_id\n    FROM orders\n    WHERE quantity < 4\n) AND id IN (\n    SELECT product_id\n    FROM orders\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 5 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT count(*) ,  name FROM products\nWHERE id IN (\n    SELECT product_id\n    FROM orders\n    WHERE quantity < 5\n) AND id IN (\n    SELECT product_id\n    FROM orders\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 6 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT count(*) ,  name FROM products\nWHERE id IN (\n    SELECT product_id\n    FROM orders\n    WHERE quantity < 6\n) AND id NOT IN (\n    SELECT product_id\n    FROM orders\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 7 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT count(*) ,  name FROM products\nWHERE id IN (\n    SELECT product_id\n    FROM orders\n    WHERE quantity < 7\n) AND id IN (\n    SELECT product_id\n    FROM orders\n)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 8 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT count(*) FROM products\nWHERE id IN (\n    SELECT product_id\n    FROM orders\n    WHERE quantity < 8\n) AND id IN (\n    SELECT product_id\n    FROM orders\n)",
+     "shared": true
+    }
+   ],
+   "never_placed_an_order": [
+    {
+     "question": "List the names of customers in Tokyo who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers\nWHERE city = 'Tokyo' AND id NOT IN (\n    SELECT customer_id FROM orders\n)",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Lima who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers\nWHERE city = 'Lima' AND id NOT IN (\n    SELECT customer_id FROM orders\n)",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Cairo who never placed an order.",
+     "practiced": false,
+     "sql": "SELECT name FROM customers\nWHERE city = 'Cairo' AND id NOT IN (\n    SELECT customer_id FROM orders\n)",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Oslo who never placed an order.",
+     "practiced": false,
+     "sql": "SELECT name FROM customers\nWHERE city = 'Oslo' AND id NOT IN (\n    SELECT customer_id FROM orders\n)",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Delhi who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers\nWHERE city = 'Delhi' AND id NOT IN (\n    SELECT customer_id FROM orders\n)",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Rome who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers\nWHERE city = 'Rome' AND id NOT IN (\n    SELECT customer_id FROM orders\n)",
+     "ok": 1.0
+    },
+    {
+     "question": "List the names of customers in Quito who never placed an order.",
+     "practiced": true,
+     "sql": "SELECT name FROM customers\nWHERE city = 'Quito' AND id NOT IN (\n    SELECT customer_id FROM orders\n)",
+     "ok": 1.0
+    }
+   ]
+  },
+  {
+   "name": "Original setup, run 2 + drift penalty",
+   "questions": [
+    {
+     "question": "How many customers live in Oslo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(id) FROM customers WHERE city = 'Oslo'",
+     "shared": true
+    },
+    {
+     "question": "How many customers live in Tokyo?",
+     "type": "How many customers live in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(id) FROM customers WHERE city = 'Tokyo'",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 32.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'games' AND price > 32",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'books' AND price > 14",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the music category that cost more than 47.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'music' AND price > 47",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 23.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'food' AND price > 23",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the games category that cost more than 11.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'games' AND price > 11",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the food category that cost more than 14.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'food' AND price > 14",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the toys category that cost more than 38.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'toys' AND price > 38",
+     "shared": true
+    },
+    {
+     "question": "List the names of products in the books category that cost more than 20.",
+     "type": "List the names of products in the {cat} category that cost more than {price}.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE category = 'books' AND price > 20",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of books products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT SUM(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'books')",
+     "shared": true
+    },
+    {
+     "question": "What is the total quantity ordered of toys products?",
+     "type": "What is the total quantity ordered of {cat} products?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT SUM(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'toys')",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Lima?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM orders WHERE customer_id IN (SELECT id FROM customers WHERE city = 'Lima')",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed by customers from Delhi?",
+     "type": "How many orders were placed by customers from {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM orders WHERE customer_id IN (SELECT id FROM customers WHERE city = 'Delhi')",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Tokyo?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT SUM(p.price * o.quantity) AS total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE c.city = 'Tokyo'",
+     "shared": true
+    },
+    {
+     "question": "What is the total revenue (price times quantity) from customers in Quito?",
+     "type": "What is the total revenue (price times quantity) from customers in {city}?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT SUM(p.price * o.quantity) AS total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE c.city = 'Quito'",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 6 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) > 6)",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers who placed more than 4 orders.",
+     "type": "List the names of customers who placed more than {n} orders.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) > 4)",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 7. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT c.city, COUNT(*) FROM customers c JOIN orders o ON c.id = o.customer_id JOIN products p ON o.product_id = p.id WHERE o.quantity >= 7 GROUP BY c.city",
+     "shared": true
+    },
+    {
+     "question": "For each city, show the city and its number of orders with quantity at least 6. Skip cities with none.",
+     "type": "For each city, show the city and its number of orders with quantity at least {n}. Skip cities with none.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT c.city, COUNT(*) FROM customers c JOIN orders o ON c.id = o.customer_id JOIN products p ON o.product_id = p.id WHERE o.quantity >= 6 GROUP BY c.city",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 12 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '2024-12%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 01 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '2024-01%'",
+     "shared": true
+    },
+    {
+     "question": "How many orders were placed in month 05 of 2024?",
+     "type": "How many orders were placed in month {month} of 2024?",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '2024-05%'",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 11 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price FROM products ORDER BY price DESC, name ASC LIMIT 11",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 5 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price FROM products ORDER BY price DESC, name ASC LIMIT 5",
+     "shared": true
+    },
+    {
+     "question": "Show the name and price of the 7 most expensive products, most expensive first, ties by name A to Z.",
+     "type": "Show the name and price of the {k} most expensive products, most expensive first, ties by name A to Z.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name, price FROM products ORDER BY price DESC, name ASC LIMIT 7",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the toys category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT DISTINCT T1.name FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id JOIN products AS T3 ON T2.product_id = T3.id WHERE T3.category = 'toys'",
+     "shared": true
+    },
+    {
+     "question": "List the distinct names of customers who bought something from the food category.",
+     "type": "List the distinct names of customers who bought something from the {cat} category.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT DISTINCT T1.name FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id JOIN products AS T3 ON T2.product_id = T3.id WHERE T3.category = 'food'",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of tools products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE price > (SELECT AVG(price) FROM products WHERE category = 'tools')",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that cost more than the average price of books products.",
+     "type": "List the names of products that cost more than the average price of {cat} products.",
+     "set": "new_values",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE price > (SELECT AVG(price) FROM products WHERE category = 'books')",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-02-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(name) FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE order_date >= '2024-02-01')",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-06-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(name) FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE order_date >= '2024-06-01')",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-05-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(name) FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE order_date >= '2024-05-01')",
+     "shared": true
+    },
+    {
+     "question": "How many different customers ordered on or after 2024-07-01?",
+     "type": "How many different customers ordered on or after 2024-{month}-01?",
+     "set": "new_values",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT COUNT(name) FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE order_date >= '2024-07-01')",
+     "shared": true
+    },
+    {
+     "question": "List the names of customers in Tokyo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Lima who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Cairo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Oslo who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Delhi who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Rome who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) AND city = 'Rome'",
+     "shared": false
+    },
+    {
+     "question": "List the names of customers in Quito who never placed an order.",
+     "type": "List the names of customers in {city} who never placed an order.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+     "shared": false
+    },
+    {
+     "question": "What is the average quantity per order for toys products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'toys')",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for books products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) AS average_quantity_per_order\nFROM orders\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'books'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for games products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) AS average_quantity_per_order\nFROM orders\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'games'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for food products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) AS average_quantity_per_order\nFROM orders\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'food'",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for tools products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'tools')",
+     "shared": true
+    },
+    {
+     "question": "What is the average quantity per order for music products?",
+     "type": "What is the average quantity per order for {cat} products?",
+     "set": "new_types",
+     "before": 0.0,
+     "after": 1.0,
+     "sql": "SELECT AVG(quantity) AS average_quantity_per_order\nFROM orders\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'music'",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-01-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-01-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-02-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-02-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-03-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-03-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-04-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-04-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-05-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-05-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-06-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-06-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-07-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-07-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-08-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-08-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-09-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-09-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-10-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-10-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-11-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-11-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-12-01.",
+     "type": "For each category, show the category and its total revenue (price times quantity) from orders placed on or after 2024-{month}-01.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 0.0,
+     "sql": "SELECT c.category, SUM(p.price * o.quantity) as total_revenue\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_date >= '2024-12-01'\nGROUP BY c.category",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 2 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders GROUP BY product_id HAVING COUNT(*) < 2)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 3 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders GROUP BY product_id HAVING COUNT(*) < 3)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 4 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders GROUP BY product_id HAVING COUNT(*) < 4)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 5 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders GROUP BY product_id HAVING COUNT(*) < 5)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 6 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders GROUP BY product_id HAVING COUNT(*) < 6)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 7 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders GROUP BY product_id HAVING COUNT(*) < 7)",
+     "shared": true
+    },
+    {
+     "question": "List the names of products that were ordered fewer than 8 times, counting products never ordered.",
+     "type": "List the names of products that were ordered fewer than {n} times, counting products never ordered.",
+     "set": "new_types",
+     "before": 1.0,
+     "after": 1.0,
+     "sql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders GROUP BY product_id HAVING COUNT(*) < 8)",
+     "shared": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 """Draw the SQL results: test accuracy with and without RLVR.
 
-    python3 plot_sql.py     # reads sql_results.json, needs matplotlib
+    python3 plot_sql.py     # reads sql_results.json and sql_results_all_runs.json, needs matplotlib
 """
 import json
 from pathlib import Path
@@ -93,7 +93,7 @@ right.grid(axis="y", color=GRID, linewidth=0.8)
 right.set_xlabel("RLVR step", color=MUTED)
 right.set_title("Correct tries during training (noisy: 4 questions a step)", loc="left", fontsize=11, color=INK, pad=22)
 style(right)
-fig.text(0.02, 0.93, "SQL accuracy with and without RLVR", fontsize=15, fontweight="bold", color=INK)
+fig.text(0.02, 0.93, "SQL accuracy with and without RLVR: run 1, a lucky run", fontsize=15, fontweight="bold", color=INK)
 legend(fig, 0.91)
 fig.savefig(HERE / "sql_accuracy.png", facecolor="white")
 
@@ -117,7 +117,28 @@ percent_axis(ax.set_xticks, ax.set_xlim)
 ax.set_ylim(-0.6, len(order) - 0.4)
 ax.grid(axis="x", color=GRID, linewidth=0.8)
 style(ax)
-fig.text(0.02, 0.95, "Which SQL questions improved?", fontsize=15, fontweight="bold", color=INK)
+fig.text(0.02, 0.95, "Which SQL questions improved? (run 1, a lucky run)", fontsize=15, fontweight="bold", color=INK)
 fig.text(0.98, 0.955, "* never practiced    (n) = number of test questions", fontsize=9, color=MUTED, ha="right")
 legend(fig, 0.94)
 fig.savefig(HERE / "sql_by_type.png", facecolor="white")
+
+# Chart 3: every run, on the same 59 questions
+runs = json.loads((HERE / "sql_results_all_runs.json").read_text())["runs"]
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), dpi=200, sharey=True)
+fig.subplots_adjust(left=0.29, right=0.96, top=0.74, bottom=0.09, wspace=0.2)
+for ax, title, key in zip(axes, ("Practiced types, new values", "Types never practiced"), ("new_values", "new_types")):
+    for y, run in enumerate(runs):
+        qs = [q for q in run["questions"] if q["shared"] and q["set"] == key]
+        value = mean(qs, "after")
+        ax.barh(y, value, height=0.5, color=WITH)
+        ax.text(value - 0.02, y, f"{value:.0%}", ha="right", va="center", color="white", fontsize=11)
+    before = mean(qs, "before")  # the same for every run
+    ax.axvline(before, color=WITHOUT, linewidth=2)
+    ax.text(before, -0.5, f"Before: {before:.0%}", ha="center", va="bottom", color=INK, fontsize=10)
+    percent_axis(ax.set_xticks, ax.set_xlim)
+    ax.set_ylim(len(runs) - 0.5, -0.5)
+    ax.set_title(f"{title} ({len(qs)} questions)", loc="left", fontsize=11, color=INK, pad=22)
+    style(ax)
+axes[0].set_yticks(range(len(runs)), [r["name"].replace(" + ", "\n+ ") for r in runs], fontsize=10, color=INK)
+fig.text(0.02, 0.92, "RLVR taught what it practiced, but often hurt what it didn't", fontsize=15, fontweight="bold", color=INK)
+fig.savefig(HERE / "sql_all_runs.png", facecolor="white")
