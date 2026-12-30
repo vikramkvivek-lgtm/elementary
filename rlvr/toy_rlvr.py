@@ -38,8 +38,10 @@ VERIFIERS = {"strict": strict_verifier, "sloppy": sloppy_verifier}
 class Policy:
     """(a, b, position, previous digit) -> probabilities for the next digit."""
 
+    answer_len = ANSWER_LEN
+
     def __init__(self, rng, hidden=128):
-        n_in = 10 + 10 + ANSWER_LEN + 11
+        n_in = self.encode(*np.zeros((4, 1), dtype=int)).shape[1]
         self.params = [
             rng.normal(0, 1 / np.sqrt(4), (n_in, hidden)),  # 4 inputs are "on"
             np.zeros(hidden),
@@ -50,9 +52,13 @@ class Policy:
         self.v = [np.zeros_like(p) for p in self.params]
         self.t = 0
 
+    def encode(self, a, b, pos, prev):
+        """What the net sees: one switch turned on per symbol."""
+        return np.concatenate([np.eye(10)[a], np.eye(10)[b],
+                               np.eye(self.answer_len)[pos], np.eye(11)[prev]], axis=1)
+
     def forward(self, a, b, pos, prev):
-        x = np.concatenate([np.eye(10)[a], np.eye(10)[b],
-                            np.eye(ANSWER_LEN)[pos], np.eye(11)[prev]], axis=1)
+        x = self.encode(a, b, pos, prev)
         W1, b1, W2, b2 = self.params
         h = np.tanh(x @ W1 + b1)
         logits = h @ W2 + b2
@@ -63,7 +69,7 @@ class Policy:
         """Write answers digit by digit. With rng: sample. Without: best guess."""
         prev = np.full(len(a), START)
         answer = []
-        for i in range(ANSWER_LEN):
+        for i in range(self.answer_len):
             _, _, p = self.forward(a, b, np.full(len(a), i), prev)
             if rng is None:
                 prev = p.argmax(axis=1)
@@ -81,7 +87,7 @@ class Policy:
         total = [np.zeros_like(p) for p in self.params]
         prev = np.full(len(a), START)
         W2 = self.params[2]
-        for i in range(ANSWER_LEN):
+        for i in range(self.answer_len):
             x, h, p = self.forward(a, b, np.full(len(a), i), prev)
             # d log p(chosen) / d logits  =  onehot(chosen) - p
             d_logits = (np.eye(10)[answer[:, i]] - p) * advantage[:, None]
